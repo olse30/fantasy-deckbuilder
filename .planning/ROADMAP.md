@@ -28,11 +28,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. At least one ScriptableObject event channel exists and can fire/receive events in a test scene
   4. EditMode tests exist and pass, demonstrating the testing infrastructure works end-to-end
   5. SKILL.md and rules reference this game's namespace and conventions (not prior project)
-**Plans**: TBD
+**Plans:** 3 plans
 
 Plans:
-- [ ] 01-01: TBD
-- [ ] 01-02: TBD
+- [ ] 01-01-PLAN.md — Project structure, card data model, and event channel infrastructure
+- [ ] 01-02-PLAN.md — Skill documentation migration (Axe & Aether to WildcardForest)
+- [ ] 01-03-PLAN.md — EditMode tests, sample assets, and test scene with Cinemachine camera
 
 ### Phase 2: Grid, Avatar, and the World
 **Goal**: A hero auto-marches through a procedurally generated forest, felling trees for gold and picking up loot -- the visible foundation of every run
@@ -73,6 +74,6 @@ Phases execute in numeric order: 1 -> 2 -> 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation and Data Architecture | 0/? | Not started | - |
+| 1. Foundation and Data Architecture | 0/3 | Planning complete | - |
 | 2. Grid, Avatar, and the World | 0/? | Not started | - |
 | 3. Deck System and Card Play | 0/? | Not started | - |
