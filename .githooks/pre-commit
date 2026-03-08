@@ -1,0 +1,279 @@
+#!/bin/sh
+#
+# Pre-commit hook: ensure every staged .cs file has a corresponding .meta file.
+# Unity generates .meta files during asset import/domain reload.
+# If a .meta is missing, the Unity compilation workflow was skipped.
+#
+# To bypass in rare cases (non-Unity branches, docs-only):
+#   git commit --no-verify
+
+MISSING_FILE=$(mktemp)
+trap 'rm -f "$MISSING_FILE"' EXIT
+
+# Get all staged .cs files (Added, Modified, Copied, Renamed)
+# Use -z for NUL-delimited output to handle paths with spaces
+CS_FILES=$(git diff --cached --name-only -z --diff-filter=ACMR -- '*.cs')
+
+if [ -n "$CS_FILES" ]; then
+  # Read NUL-delimited entries safely (handles spaces in paths)
+  # Write missing entries to temp file to avoid subshell variable scoping
+  printf '%s' "$CS_FILES" | while IFS= read -r -d '' cs; do
+    meta="${cs}.meta"
+
+    # Check if the .meta file is either staged or already tracked
+    git ls-files --cached --error-unmatch "$meta" >/dev/null 2>&1
+    if [ $? -ne 0 ]; then
+      # Not in index — check if it exists on disk (unstaged)
+      if [ -f "$meta" ]; then
+        echo "  UNSTAGED .meta: $meta  (exists on disk but not staged — run: git add \"$meta\")" >> "$MISSING_FILE"
+      else
+        echo "  MISSING .meta:  $meta  (file does not exist — Unity asset refresh was not run)" >> "$MISSING_FILE"
+      fi
+    fi
+  done
+fi
+
+if [ -s "$MISSING_FILE" ]; then
+  echo ""
+  echo "===================================================================="
+  echo " COMMIT BLOCKED — Unity compilation workflow was not completed"
+  echo "===================================================================="
+  echo ""
+  echo " The following .cs files are staged without their .meta counterparts:"
+  echo ""
+  cat "$MISSING_FILE"
+  echo ""
+  echo " Required steps before committing C# files:"
+  echo "   1. Refresh assets  — manage_asset(action=\"import\") on each .cs file"
+  echo "   2. Wait for domain reload to finish"
+  echo "   3. Check console   — read_console(types=[\"error\",\"warning\"])"
+  echo "   4. Stage .meta     — git add <file>.cs.meta"
+  echo ""
+  echo " To bypass (docs/non-Unity commits only): git commit --no-verify"
+  echo "===================================================================="
+  echo ""
+  exit 1
+fi
+
+UNITY_PROJECT_PATH="Axe & Aether"
+UNITY_LOG_FILE=$(mktemp)
+UNITY_RESULTS_FILE=$(mktemp)
+UNITY_PLAYMODE_LOG_FILE=$(mktemp)
+UNITY_PLAYMODE_RESULTS_FILE=$(mktemp)
+trap 'rm -f "$MISSING_FILE" "$UNITY_LOG_FILE" "$UNITY_RESULTS_FILE" "$UNITY_PLAYMODE_LOG_FILE" "$UNITY_PLAYMODE_RESULTS_FILE"' EXIT
+
+if [ -z "$UNITY_PATH" ]; then
+  # Read project version to pick the matching Unity editor
+  PROJECT_VERSION_FILE="$UNITY_PROJECT_PATH/ProjectSettings/ProjectVersion.txt"
+  if [ -f "$PROJECT_VERSION_FILE" ]; then
+    PROJECT_VERSION=$(sed -n 's/^m_EditorVersion: //p' "$PROJECT_VERSION_FILE")
+  fi
+
+  if [ -n "$PROJECT_VERSION" ] && [ -x "/c/Program Files/Unity/Hub/Editor/$PROJECT_VERSION/Editor/Unity.exe" ]; then
+    UNITY_PATH="/c/Program Files/Unity/Hub/Editor/$PROJECT_VERSION/Editor/Unity.exe"
+  elif [ -x "/c/Program Files/Unity/Editor/Unity.exe" ]; then
+    UNITY_PATH="/c/Program Files/Unity/Editor/Unity.exe"
+  elif [ -d "/c/Program Files/Unity/Hub/Editor" ]; then
+    UNITY_PATH=$(ls -1d "/c/Program Files/Unity/Hub/Editor"/*/Editor/Unity.exe 2>/dev/null | tail -n 1)
+  fi
+fi
+
+if [ -z "$UNITY_PATH" ] || [ ! -x "$UNITY_PATH" ]; then
+  echo ""
+  echo "===================================================================="
+  echo " COMMIT BLOCKED — Unity executable not found for tests"
+  echo "===================================================================="
+  echo ""
+  echo " Set UNITY_PATH and retry, for example:"
+  echo "   UNITY_PATH=\"/c/Program Files/Unity/Hub/Editor/<VERSION>/Editor/Unity.exe\""
+  echo ""
+  echo " Then re-run commit."
+  echo " To bypass (docs/non-Unity commits only): git commit --no-verify"
+  echo "===================================================================="
+  echo ""
+  exit 1
+fi
+
+# Detect whether Unity already has the project open by checking its lock file.
+# When the editor is running, batchmode cannot open the same project — it will
+# error out with "already running". If the editor is open, domain reload has
+# already validated compilation, so we skip the automated batch test and print
+# a reminder to run tests manually in the Test Runner window.
+
+UNITY_LOCK_FILE="$UNITY_PROJECT_PATH/Temp/UnityLockfile"
+
+# Check if Unity is actually running (not just a stale lock file).
+# CLI batch mode runs without -quit can leave orphaned lock files.
+UNITY_RUNNING=false
+if [ -f "$UNITY_LOCK_FILE" ]; then
+  if tasklist.exe 2>/dev/null | grep -qi "Unity.exe"; then
+    UNITY_RUNNING=true
+  else
+    # Stale lock file — clean it up
+    rm -f "$UNITY_LOCK_FILE"
+  fi
+fi
+
+if [ "$UNITY_RUNNING" = true ]; then
+  if [ "$SKIP_TESTS" = "1" ]; then
+    echo ""
+    echo " Unity is open — batch tests skipped (SKIP_TESTS=1)."
+    echo " You confirmed tests pass manually."
+    echo ""
+  else
+    echo ""
+    echo "===================================================================="
+    echo " COMMIT BLOCKED — Unity is open, cannot run batch tests"
+    echo "===================================================================="
+    echo ""
+    echo " Options:"
+    echo "   1. Close Unity, then retry the commit (automated tests will run)"
+    echo "   2. Run tests manually in Test Runner, then commit with:"
+    echo "        SKIP_TESTS=1 git commit ..."
+    echo ""
+    echo " To bypass ALL checks (emergency only): git commit --no-verify"
+    echo "===================================================================="
+    echo ""
+    exit 1
+  fi
+else
+  # ── EditMode Tests ──
+  # CRITICAL: No -quit flag! Unity exits before test runner starts with -quit.
+  # The test framework handles exit automatically after tests complete.
+  echo "Running Unity EditMode tests (pre-commit)..."
+  "$UNITY_PATH" -batchmode -nographics \
+    -projectPath "$UNITY_PROJECT_PATH" \
+    -runTests -testPlatform EditMode \
+    -testResults "$UNITY_RESULTS_FILE" \
+    -logFile "$UNITY_LOG_FILE"
+  UNITY_TEST_EXIT=$?
+
+  # Double-check: parse NUnit XML results for failures (exit code alone is unreliable)
+  EDIT_FAILURES=0
+  if [ -f "$UNITY_RESULTS_FILE" ]; then
+    EDIT_FAILURES=$(sed -n 's/.*<test-run[^>]* failed="\([0-9]*\)".*/\1/p' "$UNITY_RESULTS_FILE" | head -1)
+    EDIT_FAILURES=${EDIT_FAILURES:-0}
+  fi
+
+  if [ $UNITY_TEST_EXIT -ne 0 ] || [ "$EDIT_FAILURES" -gt 0 ] 2>/dev/null; then
+    echo ""
+    echo "===================================================================="
+    echo " COMMIT BLOCKED — Unity EditMode tests failed"
+    echo "===================================================================="
+    echo ""
+    echo " Unity exit code: $UNITY_TEST_EXIT"
+    echo " Failed tests:    $EDIT_FAILURES"
+    echo " Log file: $UNITY_LOG_FILE"
+    echo " Results:  $UNITY_RESULTS_FILE"
+    echo ""
+    echo " --- Last 80 lines of Unity log ---"
+    tail -n 80 "$UNITY_LOG_FILE"
+    echo ""
+    echo " To bypass in emergencies only: git commit --no-verify"
+    echo "===================================================================="
+    echo ""
+    exit 1
+  fi
+
+  # Also check that tests actually ran (results file should exist with test count > 0)
+  EDIT_TOTAL=0
+  if [ -f "$UNITY_RESULTS_FILE" ]; then
+    EDIT_TOTAL=$(sed -n 's/.*<test-run[^>]* total="\([0-9]*\)".*/\1/p' "$UNITY_RESULTS_FILE" | head -1)
+    EDIT_TOTAL=${EDIT_TOTAL:-0}
+  fi
+  if [ "$EDIT_TOTAL" -eq 0 ] 2>/dev/null; then
+    echo ""
+    echo "===================================================================="
+    echo " COMMIT BLOCKED — EditMode tests did not run (0 tests executed)"
+    echo "===================================================================="
+    echo ""
+    echo " This usually means Unity exited before the test runner started."
+    echo " Log file: $UNITY_LOG_FILE"
+    echo ""
+    echo " --- Last 40 lines of Unity log ---"
+    tail -n 40 "$UNITY_LOG_FILE"
+    echo ""
+    echo " To bypass in emergencies only: git commit --no-verify"
+    echo "===================================================================="
+    echo ""
+    exit 1
+  fi
+
+  echo "Unity EditMode tests passed ($EDIT_TOTAL tests, 0 failures)."
+
+  # Clean up stale lock file from EditMode batch run
+  if [ -f "$UNITY_LOCK_FILE" ] && ! tasklist.exe 2>/dev/null | grep -qi "Unity.exe"; then
+    rm -f "$UNITY_LOCK_FILE"
+  fi
+
+  # ── PlayMode Tests ──
+  # CRITICAL: PlayMode requires NO -quit (races with async setup) and NO -nographics
+  # (Null GfxDevice prevents Play Mode entry). Unity exits automatically when done.
+  echo "Running Unity PlayMode tests (pre-commit)..."
+  "$UNITY_PATH" -batchmode \
+    -projectPath "$UNITY_PROJECT_PATH" \
+    -runTests -testPlatform playmode \
+    -testResults "$UNITY_PLAYMODE_RESULTS_FILE" \
+    -logFile "$UNITY_PLAYMODE_LOG_FILE"
+  UNITY_PLAYMODE_EXIT=$?
+
+  # Clean up lock file — PlayMode without -quit leaves orphaned lock files
+  if [ -f "$UNITY_LOCK_FILE" ] && ! tasklist.exe 2>/dev/null | grep -qi "Unity.exe"; then
+    rm -f "$UNITY_LOCK_FILE"
+  fi
+
+  # Double-check: parse NUnit XML results for failures
+  PLAY_FAILURES=0
+  if [ -f "$UNITY_PLAYMODE_RESULTS_FILE" ]; then
+    PLAY_FAILURES=$(sed -n 's/.*<test-run[^>]* failed="\([0-9]*\)".*/\1/p' "$UNITY_PLAYMODE_RESULTS_FILE" | head -1)
+    PLAY_FAILURES=${PLAY_FAILURES:-0}
+  fi
+
+  if [ $UNITY_PLAYMODE_EXIT -ne 0 ] || [ "$PLAY_FAILURES" -gt 0 ] 2>/dev/null; then
+    echo ""
+    echo "===================================================================="
+    echo " COMMIT BLOCKED — Unity PlayMode tests failed"
+    echo "===================================================================="
+    echo ""
+    echo " Unity exit code: $UNITY_PLAYMODE_EXIT"
+    echo " Failed tests:    $PLAY_FAILURES"
+    echo " Log file: $UNITY_PLAYMODE_LOG_FILE"
+    echo " Results:  $UNITY_PLAYMODE_RESULTS_FILE"
+    echo ""
+    echo " --- Last 80 lines of Unity log ---"
+    tail -n 80 "$UNITY_PLAYMODE_LOG_FILE"
+    echo ""
+    echo " To bypass in emergencies only: git commit --no-verify"
+    echo "===================================================================="
+    echo ""
+    exit 1
+  fi
+
+  PLAY_TOTAL=0
+  if [ -f "$UNITY_PLAYMODE_RESULTS_FILE" ]; then
+    PLAY_TOTAL=$(sed -n 's/.*<test-run[^>]* total="\([0-9]*\)".*/\1/p' "$UNITY_PLAYMODE_RESULTS_FILE" | head -1)
+    PLAY_TOTAL=${PLAY_TOTAL:-0}
+  fi
+  if [ "$PLAY_TOTAL" -eq 0 ] 2>/dev/null; then
+    echo ""
+    echo "===================================================================="
+    echo " COMMIT BLOCKED — PlayMode tests did not run (0 tests executed)"
+    echo "===================================================================="
+    echo ""
+    echo " This usually means Unity exited before the test runner started."
+    echo " Log file: $UNITY_PLAYMODE_LOG_FILE"
+    echo ""
+    echo " --- Last 40 lines of Unity log ---"
+    tail -n 40 "$UNITY_PLAYMODE_LOG_FILE"
+    echo ""
+    echo " To bypass in emergencies only: git commit --no-verify"
+    echo "===================================================================="
+    echo ""
+    exit 1
+  fi
+
+  echo "Unity PlayMode tests passed ($PLAY_TOTAL tests, 0 failures)."
+  echo "All tests passed (EditMode: $EDIT_TOTAL, PlayMode: $PLAY_TOTAL)."
+fi
+
+exit 0
