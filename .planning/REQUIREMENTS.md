@@ -1,4 +1,4 @@
-# Requirements: Fantasy Hero Deckbuilder
+# Requirements: Wildcard Forest
 
 **Defined:** 2026-03-08
 **Core Value:** The moment-to-moment tension of managing a real-time hand of cards -- deciding what to play, what to discard, and when to buy -- while the hero marches relentlessly forward through the forest.

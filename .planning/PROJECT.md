@@ -1,4 +1,4 @@
-# Fantasy Hero Deckbuilder
+# Wildcard Forest
 
 ## What This Is
 
@@ -56,7 +56,7 @@ The moment-to-moment tension of managing a real-time hand of cards — deciding 
 
 ## Constraints
 
-- **Tech stack**: Unity 6 + URP, C#, New Input System — no legacy APIs
+- **Tech stack**: Unity 6 + URP, C#, New Input System, UI Toolkit — no legacy APIs, no uGUI
 - **Testing**: EditMode AND PlayMode tests required for every phase — not just smoke tests
 - **Documentation**: Living docs built up during development so the game is understandable by reading docs alone
 - **Performance**: Target 60fps on mid-range hardware
@@ -75,6 +75,7 @@ The moment-to-moment tension of managing a real-time hand of cards — deciding 
 | Buy cards anytime (no shop screen) | Seamless flow — player never leaves the action | — Pending |
 | Low-poly 3D + top-down camera | Achievable art style for small team, clear grid visibility | — Pending |
 | Deck size TBD | Will determine through playtesting — unlimited dilutes, capped forces choices | — Pending |
+| UI Toolkit for all UI | User decision — overrides research recommendation of uGUI. UI Test Framework added for testing | — Pending |
 
 ---
-*Last updated: 2026-03-08 after initialization*
+*Last updated: 2026-03-08 after project setup (Unity project created, UI Toolkit decision)*
