@@ -1,0 +1,17 @@
+{
+    "name": "WildcardForest.Cards",
+    "rootNamespace": "WildcardForest.Cards",
+    "references": [
+        "WildcardForest.Core",
+        "WildcardForest.Events"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

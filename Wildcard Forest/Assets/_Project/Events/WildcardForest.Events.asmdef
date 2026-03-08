@@ -1,0 +1,16 @@
+{
+    "name": "WildcardForest.Events",
+    "rootNamespace": "WildcardForest.Events",
+    "references": [
+        "WildcardForest.Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
