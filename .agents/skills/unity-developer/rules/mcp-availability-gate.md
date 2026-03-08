@@ -35,7 +35,7 @@ Proceed normally. Follow `compilation-gate.md` after every script change.
 Check if Unity is installed and the CLI gate can be used:
 
 ```bash
-UNITY_VERSION=$(sed -n 's/^m_EditorVersion: //p' "Axe & Aether/ProjectSettings/ProjectVersion.txt")
+UNITY_VERSION=$(sed -n 's/^m_EditorVersion: //p' "Wildcard Forest/ProjectSettings/ProjectVersion.txt")
 UNITY_PATH="/c/Program Files/Unity/Hub/Editor/$UNITY_VERSION/Editor/Unity.exe"
 [ -x "$UNITY_PATH" ] && echo "CLI mode available" || echo "CLI mode NOT available"
 ```

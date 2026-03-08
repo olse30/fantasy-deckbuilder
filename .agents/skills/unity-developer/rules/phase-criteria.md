@@ -81,7 +81,7 @@ Don't test that data exists. Test the ACTUAL code path:
 
 ### Value-Type Trap
 
-`TreeCellState` is a struct. Tests must verify that event handlers reading from the model see the UPDATED state, not a stale copy from before write-back.
+When using value types (structs like `CardData`), tests must verify that event handlers reading from the model see the UPDATED state, not a stale copy from before write-back.
 
 ## Verifier Anti-Pattern Scan Extensions
 

@@ -58,13 +58,11 @@ git add path/to/Script.cs path/to/Script.cs.meta
 
 ## Namespace Shadow Traps
 
-These WILL cause compile errors if used unqualified. Memorize these before writing any C# code:
+No known namespace shadows yet -- WildcardForest is a fresh codebase. Add shadows here as they are discovered.
 
 | Shadow | Shadows | Always Write |
 |--------|---------|-------------|
-| `AxeAndAether.Core.Math` | `System.Math` | `System.Math.Max(...)`, `System.Math.Abs(...)` |
-| `AxeAndAether.Player.Debug` | `UnityEngine.Debug` | `UnityEngine.Debug.Log(...)` in `AxeAndAether.Player.*` |
-| `AxeAndAether.Core.Grid.GridStateModel` | `AxeAndAether.World.GridState.GridStateModel` | Always fully qualify |
+| *(none yet)* | | |
 
 ## Scene Wiring Gate
 

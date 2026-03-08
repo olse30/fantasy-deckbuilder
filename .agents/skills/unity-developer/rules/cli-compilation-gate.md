@@ -9,9 +9,9 @@ Unity must be installed. The CLI gate auto-detects the Unity executable from the
 
 ```bash
 # Auto-detect Unity path from project version
-UNITY_VERSION=$(sed -n 's/^m_EditorVersion: //p' "Axe & Aether/ProjectSettings/ProjectVersion.txt")
+UNITY_VERSION=$(sed -n 's/^m_EditorVersion: //p' "Wildcard Forest/ProjectSettings/ProjectVersion.txt")
 UNITY_PATH="/c/Program Files/Unity/Hub/Editor/$UNITY_VERSION/Editor/Unity.exe"
-PROJECT_PATH="Axe & Aether"
+PROJECT_PATH="Wildcard Forest"
 ```
 
 **Important:** If Unity is already open with this project, batch mode commands will fail with "already running." The pre-commit hook handles this automatically (skips batch tests, prints a reminder). For manual CLI usage, close Unity first or use the editor's Test Runner instead.
@@ -121,7 +121,7 @@ For operations that require Unity's runtime (creating GameObjects, ScriptableObj
 ```bash
 "$UNITY_PATH" -batchmode -nographics \
   -projectPath "$PROJECT_PATH" \
-  -executeMethod AxeAndAether.Editor.CliBatchHelper.ValidateWiring \
+  -executeMethod WildcardForest.Editor.CliBatchHelper.ValidateWiring \
   -logFile /tmp/unity-validate.log \
   -quit
 
@@ -134,8 +134,8 @@ grep "\[CliBatchHelper\]" /tmp/unity-validate.log
 ```bash
 "$UNITY_PATH" -batchmode -nographics \
   -projectPath "$PROJECT_PATH" \
-  -executeMethod AxeAndAether.Editor.CliBatchHelper.CreateSO \
-  --soType "AxeAndAether.Core.Combat.CombatTuningConfig" \
+  -executeMethod WildcardForest.Editor.CliBatchHelper.CreateSO \
+  --soType "WildcardForest.Core.Combat.CombatTuningConfig" \
   --soPath "Assets/Config/CombatTuning.asset" \
   -logFile /tmp/unity-create-so.log \
   -quit
@@ -146,9 +146,9 @@ grep "\[CliBatchHelper\]" /tmp/unity-validate.log
 ```bash
 "$UNITY_PATH" -batchmode -nographics \
   -projectPath "$PROJECT_PATH" \
-  -executeMethod AxeAndAether.Editor.CliBatchHelper.AddComponent \
+  -executeMethod WildcardForest.Editor.CliBatchHelper.AddComponent \
   --goName "RunDirector" \
-  --componentType "AxeAndAether.Runtime.MyNewComponent" \
+  --componentType "WildcardForest.Runtime.MyNewComponent" \
   -logFile /tmp/unity-add-component.log \
   -quit
 ```
@@ -160,7 +160,7 @@ For multiple operations (create GOs, add components, create SOs, wire refs), wri
 ```bash
 "$UNITY_PATH" -batchmode -nographics \
   -projectPath "$PROJECT_PATH" \
-  -executeMethod AxeAndAether.Editor.CliBatchHelper.ExecuteSetup \
+  -executeMethod WildcardForest.Editor.CliBatchHelper.ExecuteSetup \
   --setupFile "Assets/Editor/setup.json" \
   -logFile /tmp/unity-setup.log \
   -quit
@@ -170,13 +170,11 @@ See `CliBatchHelper.cs` for setup file format.
 
 ## Namespace Shadow Traps
 
-Same as MCP gate — these WILL cause compile errors if used unqualified:
+No known namespace shadows yet -- WildcardForest is a fresh codebase. Add shadows here as they are discovered.
 
 | Shadow | Shadows | Always Write |
 |--------|---------|-------------|
-| `AxeAndAether.Core.Math` | `System.Math` | `System.Math.Max(...)`, `System.Math.Abs(...)` |
-| `AxeAndAether.Player.Debug` | `UnityEngine.Debug` | `UnityEngine.Debug.Log(...)` in `AxeAndAether.Player.*` |
-| `AxeAndAether.Core.Grid.GridStateModel` | `AxeAndAether.World.GridState.GridStateModel` | Always fully qualify |
+| *(none yet)* | | |
 
 ## Comparison: MCP Gate vs CLI Gate
 
