@@ -16,7 +16,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Card System
 
-- [ ] **CARD-01**: Card data model supporting attack, buff, debuff, and AoE card types
+- [x] **CARD-01**: Card data model supporting attack, buff, debuff, and AoE card types
 - [ ] **CARD-02**: Timer-based card draw adds a card to hand every X seconds
 - [ ] **CARD-03**: Hand limit of 3-5 cards enforced at all times
 - [ ] **CARD-04**: Overflow burn penalty -- cards are lost if drawn when hand is full
@@ -42,7 +42,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **TOOL-01**: Update unity-developer SKILL.md and rules for this game's namespace and conventions
 - [x] **TOOL-02**: Integrate external skill patterns (TDD Guide, Build Error Resolver, object pooling, state machines)
-- [ ] **TOOL-03**: EditMode and PlayMode tests for every phase
+- [x] **TOOL-03**: EditMode and PlayMode tests for every phase
 - [x] **TOOL-04**: Living documentation maintained throughout development
 
 ## v2 Requirements
@@ -103,7 +103,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | LOOP-02 | Phase 2 | Pending |
 | LOOP-03 | Phase 2 | Pending |
 | LOOP-04 | Phase 2 | Pending |
-| CARD-01 | Phase 1 | Pending |
+| CARD-01 | Phase 1 | Complete |
 | CARD-02 | Phase 3 | Pending |
 | CARD-03 | Phase 3 | Pending |
 | CARD-04 | Phase 3 | Pending |
@@ -113,7 +113,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ECON-01 | Phase 2 | Pending |
 | TOOL-01 | Phase 1 | Complete |
 | TOOL-02 | Phase 1 | Complete |
-| TOOL-03 | Phase 1 | Pending |
+| TOOL-03 | Phase 1 | Complete |
 | TOOL-04 | Phase 1 | Complete |
 
 **Coverage (M1):**
