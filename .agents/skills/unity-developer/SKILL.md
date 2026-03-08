@@ -1,6 +1,6 @@
-# Unity Developer Skill — Axe & Aether
+# Unity Developer Skill — Wildcard Forest
 
-**Project:** Axe & Aether: The World Forest
+**Project:** Wildcard Forest
 **Engine:** Unity 6 (URP)
 **Language:** C#
 
@@ -31,25 +31,26 @@ Both modes enforce the same quality bar: zero compilation errors, all tests pass
 
 ## Key Conventions
 
-- **Assembly boundaries**: `AxeAndAether.Core` (pure C#, no Unity) vs `AxeAndAether.Runtime` (MonoBehaviours)
-- **Composition root**: `RunDirector` owns system references; no `FindObjectOfType` in production code
-- **Data-driven**: tunable values live in `*TuningConfig` ScriptableObjects
-- **Testing**: NUnit 3, EditMode only, co-located `Tests/` directories
+- **Assembly boundaries**:
+  - `WildcardForest.Core` (pure C#, no Unity dependencies)
+  - `WildcardForest.Events` (ScriptableObject event channels, depends on Core)
+  - `WildcardForest.Cards` (card data model, depends on Core + Events)
+  - `WildcardForest.Grid` (grid system, depends on Core + Events)
+- **Composition root**: No RunDirector exists yet -- Phase 1 has no runtime MonoBehaviour wiring. Update this section when Phase 2 introduces one.
+- **Data-driven**: Tunable values live in `*TuningConfig` ScriptableObjects. `CardData` ScriptableObjects are the primary data-driven pattern for card definitions.
+- **Testing**: NUnit 3, EditMode only, located at `Assets/_Project/Tests/EditMode/` and `Tests/PlayMode/`
 - **Input**: New Input System package only, no `UnityEngine.Input` static methods
+- **ScriptableObject event channels** for system-to-system communication (`WildcardForest.Events`)
+- **Object pooling** via `UnityEngine.Pool.ObjectPool<T>` (convention established Phase 1, implementation Phase 2+)
+- **UI Toolkit** (UXML/USS) for all UI -- no uGUI/Canvas
 
 ## Namespace Shadows (compile-error risk)
 
-These WILL cause compile errors if used unqualified:
-
-| Shadow | Shadows | Fix |
-|--------|---------|-----|
-| `AxeAndAether.Core.Math` | `System.Math` | Always `System.Math.Max`, `System.Math.Abs` etc. |
-| `AxeAndAether.Player.Debug` | `UnityEngine.Debug` | Always `UnityEngine.Debug.Log` in `AxeAndAether.Player.*` |
-| `AxeAndAether.Core.Grid.GridStateModel` | `AxeAndAether.World.GridState.GridStateModel` | Always fully qualify |
+No known namespace shadows yet -- WildcardForest is a fresh codebase. Add shadows here as they are discovered.
 
 ## When to Load Rules
 
-- **Any C# work (ALWAYS)**: Load `mcp-availability-gate.md` FIRST — determines whether to use MCP or CLI mode
+- **Any C# work (ALWAYS)**: Load `mcp-availability-gate.md` FIRST -- determines whether to use MCP or CLI mode
 - **Planning a phase**: Load `phase-criteria.md`, `architecture-target.md`
 - **Executing a plan (MCP mode)**: Load `compilation-gate.md`
 - **Executing a plan (CLI mode)**: Load `cli-compilation-gate.md`
