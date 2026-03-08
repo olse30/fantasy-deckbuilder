@@ -40,10 +40,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Tooling & Process
 
-- [ ] **TOOL-01**: Update unity-developer SKILL.md and rules for this game's namespace and conventions
-- [ ] **TOOL-02**: Integrate external skill patterns (TDD Guide, Build Error Resolver, object pooling, state machines)
+- [x] **TOOL-01**: Update unity-developer SKILL.md and rules for this game's namespace and conventions
+- [x] **TOOL-02**: Integrate external skill patterns (TDD Guide, Build Error Resolver, object pooling, state machines)
 - [ ] **TOOL-03**: EditMode and PlayMode tests for every phase
-- [ ] **TOOL-04**: Living documentation maintained throughout development
+- [x] **TOOL-04**: Living documentation maintained throughout development
 
 ## v2 Requirements
 
@@ -111,10 +111,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CARD-06 | Phase 3 | Pending |
 | CARD-08 | Phase 3 | Pending |
 | ECON-01 | Phase 2 | Pending |
-| TOOL-01 | Phase 1 | Pending |
-| TOOL-02 | Phase 1 | Pending |
+| TOOL-01 | Phase 1 | Complete |
+| TOOL-02 | Phase 1 | Complete |
 | TOOL-03 | Phase 1 | Pending |
-| TOOL-04 | Phase 1 | Pending |
+| TOOL-04 | Phase 1 | Complete |
 
 **Coverage (M1):**
 - v1 requirements in M1: 16 total
