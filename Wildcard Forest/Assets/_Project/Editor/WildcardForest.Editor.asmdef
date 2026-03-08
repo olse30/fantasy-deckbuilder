@@ -1,0 +1,21 @@
+{
+    "name": "WildcardForest.Editor",
+    "rootNamespace": "WildcardForest.Editor",
+    "references": [
+        "WildcardForest.Core",
+        "WildcardForest.Events",
+        "WildcardForest.Cards",
+        "WildcardForest.Grid"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
