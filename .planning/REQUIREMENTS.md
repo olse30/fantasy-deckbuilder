@@ -1,7 +1,7 @@
 # Requirements: Fantasy Hero Deckbuilder
 
 **Defined:** 2026-03-08
-**Core Value:** The moment-to-moment tension of managing a real-time hand of cards — deciding what to play, what to discard, and when to buy — while the hero marches relentlessly forward through the forest.
+**Core Value:** The moment-to-moment tension of managing a real-time hand of cards -- deciding what to play, what to discard, and when to buy -- while the hero marches relentlessly forward through the forest.
 
 ## v1 Requirements
 
@@ -19,7 +19,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **CARD-01**: Card data model supporting attack, buff, debuff, and AoE card types
 - [ ] **CARD-02**: Timer-based card draw adds a card to hand every X seconds
 - [ ] **CARD-03**: Hand limit of 3-5 cards enforced at all times
-- [ ] **CARD-04**: Overflow burn penalty — cards are lost if drawn when hand is full
+- [ ] **CARD-04**: Overflow burn penalty -- cards are lost if drawn when hand is full
 - [ ] **CARD-05**: Player can play cards from hand targeting trees/area on the grid
 - [ ] **CARD-06**: Player can manually discard cards from hand
 - [ ] **CARD-07**: 15-20 distinct cards with unique effects across all card types
@@ -51,7 +51,7 @@ Deferred to future release. Tracked but not in current roadmap.
 
 ### Combat Depth
 
-- **CMBT-01**: Status effects — burn (DoT + spread), poison (DoT + debuff), freeze (defense disabled)
+- **CMBT-01**: Status effects -- burn (DoT + spread), poison (DoT + debuff), freeze (defense disabled)
 - **CMBT-02**: Status effect interactions (freeze + burn = steam explosion AoE)
 - **CMBT-03**: Attribute leveling (Strength, Speed, Dexterity) during runs
 
@@ -80,14 +80,14 @@ Explicitly excluded. Documented to prevent scope creep.
 
 | Feature | Reason |
 |---------|--------|
-| Meta-progression / permanent unlocks | Pure arcade identity — if in-run gameplay isn't fun without meta-progression, meta-progression won't fix it |
-| Player-controlled movement | Destroys on-rails tension — card play IS the sole agency |
+| Meta-progression / permanent unlocks | Pure arcade identity -- if in-run gameplay isn't fun without meta-progression, meta-progression won't fix it |
+| Player-controlled movement | Destroys on-rails tension -- card play IS the sole agency |
 | Multiplayer / PvP | Massive scope increase, balance rework needed for competitive play |
-| Story mode / narrative | Conflicts with arcade pacing — score IS the story |
-| Hard deck size cap | Natural dilution penalty handles this — bigger deck = worse draws |
-| Card upgrades / crafting | Slows arcade pacing — use card tiers in shop instead |
-| Difficulty selection | Fragments leaderboard — single well-tuned difficulty |
-| Undo / rewind | Breaks real-time pressure — misplay cost IS the game |
+| Story mode / narrative | Conflicts with arcade pacing -- score IS the story |
+| Hard deck size cap | Natural dilution penalty handles this -- bigger deck = worse draws |
+| Card upgrades / crafting | Slows arcade pacing -- use card tiers in shop instead |
+| Difficulty selection | Fragments leaderboard -- single well-tuned difficulty |
+| Undo / rewind | Breaks real-time pressure -- misplay cost IS the game |
 | Online leaderboards | Validate score-chasing loop locally first |
 | Mobile port | Desktop/PC first |
 
@@ -95,37 +95,44 @@ Explicitly excluded. Documented to prevent scope creep.
 
 Which phases cover which requirements. Updated during roadmap creation.
 
+### Milestone 1 (Current)
+
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| LOOP-01 | — | Pending |
-| LOOP-02 | — | Pending |
-| LOOP-03 | — | Pending |
-| LOOP-04 | — | Pending |
-| CARD-01 | — | Pending |
-| CARD-02 | — | Pending |
-| CARD-03 | — | Pending |
-| CARD-04 | — | Pending |
-| CARD-05 | — | Pending |
-| CARD-06 | — | Pending |
-| CARD-07 | — | Pending |
-| CARD-08 | — | Pending |
-| ECON-01 | — | Pending |
-| ECON-02 | — | Pending |
-| ECON-03 | — | Pending |
-| ECON-04 | — | Pending |
-| FEED-01 | — | Pending |
-| FEED-02 | — | Pending |
-| FEED-03 | — | Pending |
-| TOOL-01 | — | Pending |
-| TOOL-02 | — | Pending |
-| TOOL-03 | — | Pending |
-| TOOL-04 | — | Pending |
+| LOOP-01 | Phase 2 | Pending |
+| LOOP-02 | Phase 2 | Pending |
+| LOOP-03 | Phase 2 | Pending |
+| LOOP-04 | Phase 2 | Pending |
+| CARD-01 | Phase 1 | Pending |
+| CARD-02 | Phase 3 | Pending |
+| CARD-03 | Phase 3 | Pending |
+| CARD-04 | Phase 3 | Pending |
+| CARD-05 | Phase 3 | Pending |
+| CARD-06 | Phase 3 | Pending |
+| CARD-08 | Phase 3 | Pending |
+| ECON-01 | Phase 2 | Pending |
+| TOOL-01 | Phase 1 | Pending |
+| TOOL-02 | Phase 1 | Pending |
+| TOOL-03 | Phase 1 | Pending |
+| TOOL-04 | Phase 1 | Pending |
 
-**Coverage:**
-- v1 requirements: 23 total
-- Mapped to phases: 0
-- Unmapped: 23 ⚠️
+**Coverage (M1):**
+- v1 requirements in M1: 16 total
+- Mapped to phases: 16
+- Unmapped: 0
+
+### Deferred to Milestone 2
+
+| Requirement | Description |
+|-------------|-------------|
+| CARD-07 | 15-20 distinct cards with unique effects across all card types |
+| ECON-02 | Card shop accessible at any time during the run without leaving the action |
+| ECON-03 | Cards in shop have gold costs, buying adds card to player's deck |
+| ECON-04 | Shop refreshes with new card offerings periodically or on demand |
+| FEED-01 | Visual effects on card play (particles, screen shake per card type) |
+| FEED-02 | Audio feedback on card play and tree felling |
+| FEED-03 | Score display always visible with real-time feedback on point gains |
 
 ---
 *Requirements defined: 2026-03-08*
-*Last updated: 2026-03-08 after initial definition*
+*Last updated: 2026-03-08 after roadmap revision (Milestone 1 scoping)*
