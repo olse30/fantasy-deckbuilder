@@ -15,3 +15,13 @@ After creating or modifying C# files, always refresh assets, recompile, and chec
 Do not continue to the next task if there are compilation errors.
 
 `.meta` files must be committed alongside their corresponding assets. Never leave `.meta` files untracked.
+
+## Scene Management
+
+The game scene (`Assets/_Project/Scenes/GameScene.unity`) auto-creates on recompile if missing via `GameSceneCreator.AutoCreateIfMissing()`. Do NOT recreate the scene to fix issues — instead:
+
+- **Broken references:** Run `Wildcard Forest > Validate Scene References` (repairs null SerializeField refs in-place).
+- **New components:** Add them to the existing scene via editor scripts or `ValidateSceneReferences`.
+- **Scene file must be committed** — it is the single source of truth for runtime wiring.
+
+Never hand-edit `.unity` YAML files. Always use SerializedObject/SerializedProperty in editor scripts for scene modifications.

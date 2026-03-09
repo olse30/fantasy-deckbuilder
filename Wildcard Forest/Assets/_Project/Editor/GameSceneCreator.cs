@@ -14,7 +14,7 @@ namespace WildcardForest.Editor
     /// <summary>
     /// Editor utility that programmatically builds the complete game scene with all
     /// GameObjects, components, ScriptableObject assets, prefabs, and cross-references wired.
-    /// Run via menu: Wildcard Forest > Create Game Scene.
+    /// Auto-creates scene on recompile if missing. Use Validate to fix broken references.
     /// </summary>
     public static class GameSceneCreator
     {
@@ -24,6 +24,24 @@ namespace WildcardForest.Editor
         private const string PrefabPath = "Assets/_Project/Grid/Prefabs";
         private const string HeroDataPath = "Assets/_Project/Hero/Data";
         private const string EventChannelsPath = "Assets/_Project/Events/Channels";
+
+        /// <summary>
+        /// Auto-creates scene on domain reload if it doesn't exist.
+        /// </summary>
+        [InitializeOnLoadMethod]
+        private static void AutoCreateIfMissing()
+        {
+            if (!System.IO.File.Exists(
+                    System.IO.Path.Combine(Application.dataPath, "../", ScenePath)))
+            {
+                // Delay to avoid running during import
+                EditorApplication.delayCall += () =>
+                {
+                    Debug.Log("[GameSceneCreator] GameScene.unity not found — creating...");
+                    CreateGameScene();
+                };
+            }
+        }
 
         [MenuItem("Wildcard Forest/Create Game Scene")]
         public static void CreateGameScene()
@@ -35,8 +53,186 @@ namespace WildcardForest.Editor
             EnsureDirectoryExists(HeroDataPath);
             EnsureDirectoryExists("Assets/_Project/Scenes");
 
-            // Create SO assets
-            var gridConfig = CreateOrLoadAsset<GridConfig>(
+            // Load or create all SO assets
+            var assets = LoadOrCreateAllAssets();
+
+            // Create new scene
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
+
+            // Build scene hierarchy
+            BuildScene(assets);
+
+            // Save scene
+            EditorSceneManager.SaveScene(scene, ScenePath);
+            AddToBuildSettings();
+            AssetDatabase.Refresh();
+
+            Debug.Log($"[GameSceneCreator] Game scene created at {ScenePath}");
+        }
+
+        /// <summary>
+        /// Validates and repairs all SerializeField references in the current scene.
+        /// Does NOT recreate the scene — only fixes broken/null references.
+        /// </summary>
+        [MenuItem("Wildcard Forest/Validate Scene References")]
+        public static void ValidateSceneReferences()
+        {
+            var assets = LoadOrCreateAllAssets();
+            int fixes = 0;
+
+            // --- GridManager ---
+            var gridManager = Object.FindFirstObjectByType<GridManager>();
+            if (gridManager != null)
+            {
+                var so = new SerializedObject(gridManager);
+                fixes += FixRef(so, "_gridConfig", assets.gridConfig);
+                fixes += FixArrayRef(so, "_treeTypes", new Object[] { assets.saplingData, assets.oakData, assets.ancientData });
+                fixes += FixArrayRef(so, "_lootTypes", new Object[] { assets.goldChestData });
+                fixes += FixRef(so, "_groundTilePrefab", assets.groundPrefab);
+                fixes += FixArrayRef(so, "_treePrefabs", new Object[] { assets.saplingPrefab, assets.oakPrefab, assets.ancientPrefab });
+                fixes += FixRef(so, "_lootPrefab", assets.chestPrefab);
+                fixes += FixRef(so, "_treeFelledEvent", assets.onTreeFelled);
+                so.ApplyModifiedPropertiesWithoutUndo();
+                EditorUtility.SetDirty(gridManager);
+            }
+            else
+            {
+                Debug.LogWarning("[Validate] GridManager not found in scene.");
+            }
+
+            // --- HeroController ---
+            var heroController = Object.FindFirstObjectByType<HeroController>();
+            if (heroController != null)
+            {
+                var so = new SerializedObject(heroController);
+                fixes += FixRef(so, "_config", assets.heroConfig);
+                fixes += FixRef(so, "_gridConfig", assets.gridConfig);
+                so.ApplyModifiedPropertiesWithoutUndo();
+                EditorUtility.SetDirty(heroController);
+            }
+            else
+            {
+                Debug.LogWarning("[Validate] HeroController not found in scene.");
+            }
+
+            // --- HeroCombat ---
+            var heroCombat = Object.FindFirstObjectByType<HeroCombat>();
+            if (heroCombat != null)
+            {
+                var so = new SerializedObject(heroCombat);
+                fixes += FixRef(so, "_config", assets.heroConfig);
+                fixes += FixRef(so, "_treeFelledEvent", assets.onTreeFelled);
+                so.ApplyModifiedPropertiesWithoutUndo();
+                EditorUtility.SetDirty(heroCombat);
+            }
+            else
+            {
+                Debug.LogWarning("[Validate] HeroCombat not found in scene.");
+            }
+
+            // --- GoldManager ---
+            var goldManager = Object.FindFirstObjectByType<GoldManager>();
+            if (goldManager != null)
+            {
+                var so = new SerializedObject(goldManager);
+                fixes += FixRef(so, "_treeFelledEvent", assets.onTreeFelled);
+                fixes += FixRef(so, "_onGoldChanged", assets.onGoldChanged);
+                so.ApplyModifiedPropertiesWithoutUndo();
+                EditorUtility.SetDirty(goldManager);
+            }
+            else
+            {
+                Debug.LogWarning("[Validate] GoldManager not found in scene.");
+            }
+
+            // --- UIDocument ---
+            var uiDoc = Object.FindFirstObjectByType<UIDocument>();
+            if (uiDoc != null)
+            {
+                var so = new SerializedObject(uiDoc);
+                fixes += FixRef(so, "m_PanelSettings", assets.panelSettings);
+                var uxmlAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/_Project/UI/GoldCounter.uxml");
+                if (uxmlAsset != null)
+                    fixes += FixRef(so, "m_VisualTreeAsset", uxmlAsset);
+                so.ApplyModifiedPropertiesWithoutUndo();
+                EditorUtility.SetDirty(uiDoc);
+            }
+
+            // --- GoldCounterUI ---
+            var goldCounterUI = Object.FindFirstObjectByType<GoldCounterUI>();
+            if (goldCounterUI != null && uiDoc != null)
+            {
+                var so = new SerializedObject(goldCounterUI);
+                fixes += FixRef(so, "_uiDocument", uiDoc);
+                fixes += FixRef(so, "_onGoldChanged", assets.onGoldChanged);
+                so.ApplyModifiedPropertiesWithoutUndo();
+                EditorUtility.SetDirty(goldCounterUI);
+            }
+
+            // --- GameBootstrap ---
+            var bootstrap = Object.FindFirstObjectByType<GameBootstrap>();
+            if (bootstrap != null)
+            {
+                var so = new SerializedObject(bootstrap);
+                if (gridManager != null) fixes += FixRef(so, "_gridManager", gridManager);
+                if (heroController != null) fixes += FixRef(so, "_heroController", heroController);
+                fixes += FixRef(so, "_heroPrefab", assets.heroPrefab);
+                so.ApplyModifiedPropertiesWithoutUndo();
+                EditorUtility.SetDirty(bootstrap);
+            }
+            else
+            {
+                Debug.LogWarning("[Validate] GameBootstrap not found in scene.");
+            }
+
+            // --- CinemachineCamera follow target ---
+            var cmCamType = System.Type.GetType("Unity.Cinemachine.CinemachineCamera, Unity.Cinemachine");
+            if (cmCamType != null && heroController != null)
+            {
+                var cmCam = Object.FindFirstObjectByType(cmCamType) as Component;
+                if (cmCam != null)
+                {
+                    var cmSo = new SerializedObject(cmCam);
+                    var followProp = cmSo.FindProperty("m_Follow");
+                    if (followProp != null && followProp.objectReferenceValue == null)
+                    {
+                        followProp.objectReferenceValue = heroController.transform;
+                        cmSo.ApplyModifiedPropertiesWithoutUndo();
+                        fixes++;
+                    }
+                }
+            }
+
+            if (fixes > 0)
+            {
+                EditorSceneManager.MarkSceneDirty(
+                    UnityEngine.SceneManagement.SceneManager.GetActiveScene());
+                Debug.Log($"[Validate] Fixed {fixes} broken reference(s). Save the scene.");
+            }
+            else
+            {
+                Debug.Log("[Validate] All scene references are valid.");
+            }
+        }
+
+        private struct SceneAssets
+        {
+            public GridConfig gridConfig;
+            public TreeData saplingData, oakData, ancientData;
+            public LootData goldChestData;
+            public HeroConfig heroConfig;
+            public TreeFelledEvent onTreeFelled;
+            public IntEvent onGoldChanged;
+            public PanelSettings panelSettings;
+            public GameObject saplingPrefab, oakPrefab, ancientPrefab;
+            public GameObject chestPrefab, groundPrefab, heroPrefab;
+        }
+
+        private static SceneAssets LoadOrCreateAllAssets()
+        {
+            var a = new SceneAssets();
+
+            a.gridConfig = CreateOrLoadAsset<GridConfig>(
                 "Assets/_Project/Grid/Data/GridConfig.asset",
                 so =>
                 {
@@ -47,82 +243,74 @@ namespace WildcardForest.Editor
                     SetField(so, "_lootFrequency", 0.06f);
                 });
 
-            // Create tree data assets
-            var saplingPrefab = CreateTreePrefab("Sapling", new Color(0.4f, 0.9f, 0.3f), 0.6f);
-            var oakPrefab = CreateTreePrefab("Oak", new Color(0.55f, 0.35f, 0.15f), 1.0f);
-            var ancientPrefab = CreateTreePrefab("Ancient", new Color(0.1f, 0.5f, 0.1f), 1.4f);
+            a.saplingPrefab = CreateTreePrefab("Sapling", new Color(0.4f, 0.9f, 0.3f), 0.6f);
+            a.oakPrefab = CreateTreePrefab("Oak", new Color(0.55f, 0.35f, 0.15f), 1.0f);
+            a.ancientPrefab = CreateTreePrefab("Ancient", new Color(0.1f, 0.5f, 0.1f), 1.4f);
 
-            var saplingData = CreateOrLoadAsset<TreeData>(
-                $"{TreeDataPath}/Sapling.asset",
-                so =>
-                {
-                    SetField(so, "_treeName", "Sapling");
-                    SetField(so, "_treeType", (int)TreeType.Sapling);
-                    SetField(so, "_maxHp", 2);
-                    SetField(so, "_goldValue", 1);
-                    SetField(so, "_spawnWeight", 5f);
-                    SetFieldObject(so, "_prefab", saplingPrefab);
-                });
+            a.saplingData = CreateOrLoadAsset<TreeData>($"{TreeDataPath}/Sapling.asset", so =>
+            {
+                SetField(so, "_treeName", "Sapling");
+                SetField(so, "_treeType", (int)TreeType.Sapling);
+                SetField(so, "_maxHp", 2); SetField(so, "_goldValue", 1);
+                SetField(so, "_spawnWeight", 5f);
+                SetFieldObject(so, "_prefab", a.saplingPrefab);
+            });
+            a.oakData = CreateOrLoadAsset<TreeData>($"{TreeDataPath}/Oak.asset", so =>
+            {
+                SetField(so, "_treeName", "Oak");
+                SetField(so, "_treeType", (int)TreeType.Oak);
+                SetField(so, "_maxHp", 4); SetField(so, "_goldValue", 3);
+                SetField(so, "_spawnWeight", 3f);
+                SetFieldObject(so, "_prefab", a.oakPrefab);
+            });
+            a.ancientData = CreateOrLoadAsset<TreeData>($"{TreeDataPath}/Ancient.asset", so =>
+            {
+                SetField(so, "_treeName", "Ancient");
+                SetField(so, "_treeType", (int)TreeType.Ancient);
+                SetField(so, "_maxHp", 8); SetField(so, "_goldValue", 8);
+                SetField(so, "_spawnWeight", 1f);
+                SetFieldObject(so, "_prefab", a.ancientPrefab);
+            });
 
-            var oakData = CreateOrLoadAsset<TreeData>(
-                $"{TreeDataPath}/Oak.asset",
-                so =>
-                {
-                    SetField(so, "_treeName", "Oak");
-                    SetField(so, "_treeType", (int)TreeType.Oak);
-                    SetField(so, "_maxHp", 4);
-                    SetField(so, "_goldValue", 3);
-                    SetField(so, "_spawnWeight", 3f);
-                    SetFieldObject(so, "_prefab", oakPrefab);
-                });
+            a.chestPrefab = CreateChestPrefab();
+            a.goldChestData = CreateOrLoadAsset<LootData>($"{LootDataPath}/GoldChest.asset", so =>
+            {
+                SetField(so, "_lootName", "Gold Chest");
+                SetField(so, "_goldMin", 5); SetField(so, "_goldMax", 15);
+                SetField(so, "_spawnWeight", 1f);
+                SetFieldObject(so, "_prefab", a.chestPrefab);
+            });
 
-            var ancientData = CreateOrLoadAsset<TreeData>(
-                $"{TreeDataPath}/Ancient.asset",
-                so =>
-                {
-                    SetField(so, "_treeName", "Ancient");
-                    SetField(so, "_treeType", (int)TreeType.Ancient);
-                    SetField(so, "_maxHp", 8);
-                    SetField(so, "_goldValue", 8);
-                    SetField(so, "_spawnWeight", 1f);
-                    SetFieldObject(so, "_prefab", ancientPrefab);
-                });
+            a.groundPrefab = CreateGroundPrefab(a.gridConfig.CellSize);
+            a.heroPrefab = LoadHeroPrefab();
 
-            // Create loot data
-            var chestPrefab = CreateChestPrefab();
-            var goldChestData = CreateOrLoadAsset<LootData>(
-                $"{LootDataPath}/GoldChest.asset",
-                so =>
-                {
-                    SetField(so, "_lootName", "Gold Chest");
-                    SetField(so, "_goldMin", 5);
-                    SetField(so, "_goldMax", 15);
-                    SetField(so, "_spawnWeight", 1f);
-                    SetFieldObject(so, "_prefab", chestPrefab);
-                });
+            a.heroConfig = CreateOrLoadAsset<HeroConfig>($"{HeroDataPath}/HeroConfig.asset", so =>
+            {
+                SetField(so, "_baseDamage", 1);
+                SetField(so, "_walkSpeed", 5f);
+                SetField(so, "_attackInterval", 0.5f);
+            });
 
-            // Create ground tile prefab
-            var groundPrefab = CreateGroundPrefab(gridConfig.CellSize);
-
-            // Create hero config
-            var heroConfig = CreateOrLoadAsset<HeroConfig>(
-                $"{HeroDataPath}/HeroConfig.asset",
-                so =>
-                {
-                    SetField(so, "_baseDamage", 1);
-                    SetField(so, "_walkSpeed", 5f);
-                    SetField(so, "_attackInterval", 0.5f);
-                });
-
-            // Create event channel assets
-            var onTreeFelled = CreateOrLoadAsset<TreeFelledEvent>(
+            a.onTreeFelled = CreateOrLoadAsset<TreeFelledEvent>(
                 $"{EventChannelsPath}/OnTreeFelled.asset", _ => { });
-            var onGoldChanged = CreateOrLoadAsset<IntEvent>(
+            a.onGoldChanged = CreateOrLoadAsset<IntEvent>(
                 $"{EventChannelsPath}/OnGoldChanged.asset", _ => { });
 
-            // Create new scene
-            var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
+            EnsureDirectoryExists("Assets/_Project/UI");
+            a.panelSettings = CreateOrLoadAsset<PanelSettings>(
+                "Assets/_Project/UI/PanelSettings.asset", so =>
+                {
+                    var scaleModeProp = so.FindProperty("m_ScaleMode");
+                    if (scaleModeProp != null) scaleModeProp.intValue = 1;
+                    var refResProp = so.FindProperty("m_ReferenceResolution");
+                    if (refResProp != null) refResProp.vector2IntValue = new Vector2Int(1920, 1080);
+                });
 
+            return a;
+        }
+
+        private static void BuildScene(SceneAssets a)
+        {
             // --- 1. Directional Light ---
             var lightGo = new GameObject("Directional Light");
             var light = lightGo.AddComponent<Light>();
@@ -138,67 +326,35 @@ namespace WildcardForest.Editor
                 mainCamera = camGo.AddComponent<Camera>();
                 camGo.tag = "MainCamera";
             }
-            float camX = gridConfig.CellSize * gridConfig.ColumnCount / 2f;
+            float camX = a.gridConfig.CellSize * a.gridConfig.ColumnCount / 2f;
             mainCamera.transform.position = new Vector3(camX, 15f, -5f);
             mainCamera.transform.rotation = Quaternion.Euler(55f, 0f, 0f);
+            mainCamera.gameObject.AddComponent<AudioListener>();
 
-            // Add CinemachineBrain to Main Camera
+            // Add CinemachineBrain
             var brainType = System.Type.GetType("Unity.Cinemachine.CinemachineBrain, Unity.Cinemachine");
-            if (brainType != null)
-            {
-                if (mainCamera.GetComponent(brainType) == null)
-                    mainCamera.gameObject.AddComponent(brainType);
-                Debug.Log("[GameSceneCreator] Added CinemachineBrain to Main Camera");
-            }
-            else
-            {
-                Debug.LogWarning("[GameSceneCreator] CinemachineBrain not found. Is Cinemachine installed?");
-            }
+            if (brainType != null && mainCamera.GetComponent(brainType) == null)
+                mainCamera.gameObject.AddComponent(brainType);
 
             // --- 3. CinemachineCamera ---
-            var cmGo = new GameObject("CinemachineCamera");
-            cmGo.transform.position = new Vector3(camX, 15f, -8f);
-            cmGo.transform.rotation = Quaternion.Euler(55f, 0f, 0f);
-
+            GameObject cmGo = null;
             var cmCamType = System.Type.GetType("Unity.Cinemachine.CinemachineCamera, Unity.Cinemachine");
             if (cmCamType != null)
             {
+                cmGo = new GameObject("CinemachineCamera");
+                cmGo.transform.position = new Vector3(camX, 15f, -8f);
+                cmGo.transform.rotation = Quaternion.Euler(55f, 0f, 0f);
                 var cmCam = cmGo.AddComponent(cmCamType);
-                Debug.Log("[GameSceneCreator] Added CinemachineCamera");
 
-                // Try to add CinemachineFollow for body tracking
                 var followType = System.Type.GetType("Unity.Cinemachine.CinemachineFollow, Unity.Cinemachine");
                 if (followType != null)
                 {
                     var follow = cmGo.AddComponent(followType);
-                    // Set follow offset via SerializedObject
                     var followSo = new SerializedObject(follow);
                     var offsetProp = followSo.FindProperty("m_FollowOffset");
-                    if (offsetProp != null)
-                    {
-                        offsetProp.vector3Value = new Vector3(0f, 15f, -8f);
-                        followSo.ApplyModifiedPropertiesWithoutUndo();
-                    }
-                    var dampingProp = followSo.FindProperty("m_TrackerSettings");
-                    if (dampingProp != null)
-                    {
-                        var positionDamping = dampingProp.FindPropertyRelative("PositionDamping");
-                        if (positionDamping != null)
-                        {
-                            positionDamping.vector3Value = new Vector3(0f, 0.5f, 0f);
-                            followSo.ApplyModifiedPropertiesWithoutUndo();
-                        }
-                    }
-                    Debug.Log("[GameSceneCreator] Added CinemachineFollow with offset and damping");
+                    if (offsetProp != null) offsetProp.vector3Value = new Vector3(0f, 15f, -8f);
+                    followSo.ApplyModifiedPropertiesWithoutUndo();
                 }
-                else
-                {
-                    Debug.LogWarning("[GameSceneCreator] CinemachineFollow not found. Manual CM3 setup needed.");
-                }
-            }
-            else
-            {
-                Debug.LogWarning("[GameSceneCreator] CinemachineCamera not found. Manual CM3 setup needed.");
             }
 
             // --- 4. GridManager ---
@@ -206,57 +362,62 @@ namespace WildcardForest.Editor
             var gridManager = gridGo.AddComponent<GridManager>();
             {
                 var so = new SerializedObject(gridManager);
-                so.FindProperty("_gridConfig").objectReferenceValue = gridConfig;
+                so.FindProperty("_gridConfig").objectReferenceValue = a.gridConfig;
 
-                // Set tree types array
                 var treeTypesProp = so.FindProperty("_treeTypes");
                 treeTypesProp.arraySize = 3;
-                treeTypesProp.GetArrayElementAtIndex(0).objectReferenceValue = saplingData;
-                treeTypesProp.GetArrayElementAtIndex(1).objectReferenceValue = oakData;
-                treeTypesProp.GetArrayElementAtIndex(2).objectReferenceValue = ancientData;
+                treeTypesProp.GetArrayElementAtIndex(0).objectReferenceValue = a.saplingData;
+                treeTypesProp.GetArrayElementAtIndex(1).objectReferenceValue = a.oakData;
+                treeTypesProp.GetArrayElementAtIndex(2).objectReferenceValue = a.ancientData;
 
-                // Set loot types array
                 var lootTypesProp = so.FindProperty("_lootTypes");
                 lootTypesProp.arraySize = 1;
-                lootTypesProp.GetArrayElementAtIndex(0).objectReferenceValue = goldChestData;
+                lootTypesProp.GetArrayElementAtIndex(0).objectReferenceValue = a.goldChestData;
 
-                // Set prefabs
-                so.FindProperty("_groundTilePrefab").objectReferenceValue = groundPrefab;
+                so.FindProperty("_groundTilePrefab").objectReferenceValue = a.groundPrefab;
 
                 var treePrefabsProp = so.FindProperty("_treePrefabs");
                 treePrefabsProp.arraySize = 3;
-                treePrefabsProp.GetArrayElementAtIndex(0).objectReferenceValue = saplingPrefab;
-                treePrefabsProp.GetArrayElementAtIndex(1).objectReferenceValue = oakPrefab;
-                treePrefabsProp.GetArrayElementAtIndex(2).objectReferenceValue = ancientPrefab;
+                treePrefabsProp.GetArrayElementAtIndex(0).objectReferenceValue = a.saplingPrefab;
+                treePrefabsProp.GetArrayElementAtIndex(1).objectReferenceValue = a.oakPrefab;
+                treePrefabsProp.GetArrayElementAtIndex(2).objectReferenceValue = a.ancientPrefab;
 
-                so.FindProperty("_lootPrefab").objectReferenceValue = chestPrefab;
-                so.FindProperty("_treeFelledEvent").objectReferenceValue = onTreeFelled;
-
+                so.FindProperty("_lootPrefab").objectReferenceValue = a.chestPrefab;
+                so.FindProperty("_treeFelledEvent").objectReferenceValue = a.onTreeFelled;
                 so.ApplyModifiedPropertiesWithoutUndo();
             }
 
-            // --- 5. Hero ---
-            var heroPrefab = CreateHeroPrefab();
-            var heroGo = (GameObject)PrefabUtility.InstantiatePrefab(heroPrefab);
+            // --- 5. Hero (prefab instance with overrides) ---
+            GameObject heroGo;
+            if (a.heroPrefab != null)
+            {
+                heroGo = (GameObject)PrefabUtility.InstantiatePrefab(a.heroPrefab);
+            }
+            else
+            {
+                heroGo = new GameObject("Hero");
+                heroGo.AddComponent<HeroController>();
+                heroGo.AddComponent<HeroCombat>();
+            }
             heroGo.transform.position = new Vector3(0f, 0.5f, 0f);
 
             var heroController = heroGo.GetComponent<HeroController>();
             var heroCombat = heroGo.GetComponent<HeroCombat>();
             {
                 var so = new SerializedObject(heroController);
-                so.FindProperty("_config").objectReferenceValue = heroConfig;
-                so.FindProperty("_gridConfig").objectReferenceValue = gridConfig;
+                so.FindProperty("_config").objectReferenceValue = a.heroConfig;
+                so.FindProperty("_gridConfig").objectReferenceValue = a.gridConfig;
                 so.ApplyModifiedPropertiesWithoutUndo();
             }
             {
                 var so = new SerializedObject(heroCombat);
-                so.FindProperty("_config").objectReferenceValue = heroConfig;
-                so.FindProperty("_treeFelledEvent").objectReferenceValue = onTreeFelled;
+                so.FindProperty("_config").objectReferenceValue = a.heroConfig;
+                so.FindProperty("_treeFelledEvent").objectReferenceValue = a.onTreeFelled;
                 so.ApplyModifiedPropertiesWithoutUndo();
             }
 
-            // Set CinemachineCamera follow target to hero
-            if (cmCamType != null)
+            // Set CinemachineCamera follow target
+            if (cmGo != null && cmCamType != null)
             {
                 var cmCam = cmGo.GetComponent(cmCamType);
                 if (cmCam != null)
@@ -276,133 +437,89 @@ namespace WildcardForest.Editor
             var goldManager = goldGo.AddComponent<GoldManager>();
             {
                 var so = new SerializedObject(goldManager);
-                so.FindProperty("_treeFelledEvent").objectReferenceValue = onTreeFelled;
-                so.FindProperty("_onGoldChanged").objectReferenceValue = onGoldChanged;
+                so.FindProperty("_treeFelledEvent").objectReferenceValue = a.onTreeFelled;
+                so.FindProperty("_onGoldChanged").objectReferenceValue = a.onGoldChanged;
                 so.ApplyModifiedPropertiesWithoutUndo();
             }
 
             // --- 7. UIDocument (Gold Counter) ---
-            // Create PanelSettings asset (required for UIDocument to render)
-            EnsureDirectoryExists("Assets/_Project/UI");
-            var panelSettings = CreateOrLoadAsset<PanelSettings>(
-                "Assets/_Project/UI/PanelSettings.asset",
-                so =>
-                {
-                    var scaleModeProp = so.FindProperty("m_ScaleMode");
-                    if (scaleModeProp != null)
-                        scaleModeProp.intValue = 1; // ScaleWithScreenSize
-                    var refResProp = so.FindProperty("m_ReferenceResolution");
-                    if (refResProp != null)
-                        refResProp.vector2IntValue = new Vector2Int(1920, 1080);
-                });
-
             var uiGo = new GameObject("GoldCounterUI");
             var uiDoc = uiGo.AddComponent<UIDocument>();
             var goldCounterUI = uiGo.AddComponent<GoldCounterUI>();
 
-            // Load UXML asset and wire PanelSettings
-            var uxmlAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(
-                "Assets/_Project/UI/GoldCounter.uxml");
+            var uxmlAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/_Project/UI/GoldCounter.uxml");
             {
                 var so = new SerializedObject(uiDoc);
-                so.FindProperty("m_PanelSettings").objectReferenceValue = panelSettings;
+                so.FindProperty("m_PanelSettings").objectReferenceValue = a.panelSettings;
                 if (uxmlAsset != null)
                     so.FindProperty("m_VisualTreeAsset").objectReferenceValue = uxmlAsset;
-                else
-                    Debug.LogWarning("[GameSceneCreator] GoldCounter.uxml not found.");
                 so.ApplyModifiedPropertiesWithoutUndo();
             }
-
             {
                 var so = new SerializedObject(goldCounterUI);
                 so.FindProperty("_uiDocument").objectReferenceValue = uiDoc;
-                so.FindProperty("_onGoldChanged").objectReferenceValue = onGoldChanged;
+                so.FindProperty("_onGoldChanged").objectReferenceValue = a.onGoldChanged;
                 so.ApplyModifiedPropertiesWithoutUndo();
             }
 
-            // --- 8. GameBootstrap (wires GridManager <-> HeroController) ---
+            // --- 8. GameBootstrap ---
             var bootstrapGo = new GameObject("GameBootstrap");
             var bootstrap = bootstrapGo.AddComponent<GameBootstrap>();
             {
                 var so = new SerializedObject(bootstrap);
                 so.FindProperty("_gridManager").objectReferenceValue = gridManager;
                 so.FindProperty("_heroController").objectReferenceValue = heroController;
-                so.FindProperty("_heroPrefab").objectReferenceValue = heroPrefab;
+                so.FindProperty("_heroPrefab").objectReferenceValue = a.heroPrefab;
                 so.ApplyModifiedPropertiesWithoutUndo();
             }
 
-            // --- 9. EventSystem ---
-            var eventSystemType = System.Type.GetType(
-                "UnityEngine.EventSystems.EventSystem, UnityEngine.UI");
-            if (eventSystemType != null)
-            {
-                var esGo = new GameObject("EventSystem");
-                esGo.AddComponent(eventSystemType);
-
-                var standaloneType = System.Type.GetType(
-                    "UnityEngine.EventSystems.StandaloneInputModule, UnityEngine.UI");
-                if (standaloneType != null)
-                    esGo.AddComponent(standaloneType);
-            }
-
-            // Check for Synty packs
-            if (AssetDatabase.IsValidFolder("Assets/PolygonNature"))
-                Debug.Log("[GameSceneCreator] Synty PolygonNature detected. Swap placeholder prefabs with Synty assets manually.");
-
-            // Remove the default directional light created by NewScene if there is a duplicate
-            var defaultLights = Object.FindObjectsByType<Light>(FindObjectsSortMode.None);
-            foreach (var l in defaultLights)
+            // Remove duplicate directional lights from NewScene template
+            var lights = Object.FindObjectsByType<Light>(FindObjectsSortMode.None);
+            foreach (var l in lights)
             {
                 if (l.gameObject != lightGo && l.type == LightType.Directional)
                     Object.DestroyImmediate(l.gameObject);
             }
-
-            // Save scene
-            EditorSceneManager.SaveScene(scene, ScenePath);
-
-            // Add to build settings
-            var buildScenes = new System.Collections.Generic.List<EditorBuildSettingsScene>(
-                EditorBuildSettings.scenes);
-            bool alreadyInBuild = false;
-            foreach (var bs in buildScenes)
-            {
-                if (bs.path == ScenePath)
-                {
-                    alreadyInBuild = true;
-                    break;
-                }
-            }
-            if (!alreadyInBuild)
-            {
-                buildScenes.Add(new EditorBuildSettingsScene(ScenePath, true));
-                EditorBuildSettings.scenes = buildScenes.ToArray();
-            }
-
-            AssetDatabase.Refresh();
-
-            Debug.Log($"[GameSceneCreator] Game scene created at {ScenePath}");
-            Debug.Log("[GameSceneCreator] Created: GridConfig, 3 TreeData, 1 LootData, HeroConfig, 2 Event channels");
-            Debug.Log("[GameSceneCreator] Created: 3 tree prefabs, 1 chest prefab, 1 ground prefab");
-            Debug.Log("[GameSceneCreator] Scene contains: GridManager, Hero, GoldManager, CinemachineCamera, GoldCounterUI, GameBootstrap");
         }
 
-        private static GameObject CreateHeroPrefab()
+        /// <summary>
+        /// Loads the Hero prefab from disk. Returns null if not found (BuildScene handles this).
+        /// </summary>
+        private static GameObject LoadHeroPrefab()
         {
-            string path = $"{PrefabPath}/Hero.prefab";
-            var existing = AssetDatabase.LoadAssetAtPath<GameObject>(path);
-            if (existing != null) return existing;
+            return AssetDatabase.LoadAssetAtPath<GameObject>($"{PrefabPath}/Hero.prefab");
+        }
 
-            var root = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            root.name = "Hero";
-            var mat = new Material(Shader.Find("Universal Render Pipeline/Lit"));
-            mat.color = new Color(0.2f, 0.3f, 0.9f);
-            root.GetComponent<MeshRenderer>().sharedMaterial = mat;
-            root.AddComponent<HeroController>();
-            root.AddComponent<HeroCombat>();
+        private static int FixRef(SerializedObject so, string propName, Object target)
+        {
+            var prop = so.FindProperty(propName);
+            if (prop == null) return 0;
+            if (prop.objectReferenceValue != null) return 0;
+            prop.objectReferenceValue = target;
+            return 1;
+        }
 
-            var prefab = PrefabUtility.SaveAsPrefabAsset(root, path);
-            Object.DestroyImmediate(root);
-            return prefab;
+        private static int FixArrayRef(SerializedObject so, string propName, Object[] targets)
+        {
+            var prop = so.FindProperty(propName);
+            if (prop == null || !prop.isArray) return 0;
+
+            int fixes = 0;
+            if (prop.arraySize != targets.Length)
+            {
+                prop.arraySize = targets.Length;
+                fixes++;
+            }
+            for (int i = 0; i < targets.Length; i++)
+            {
+                var elem = prop.GetArrayElementAtIndex(i);
+                if (elem.objectReferenceValue == null || elem.objectReferenceValue != targets[i])
+                {
+                    elem.objectReferenceValue = targets[i];
+                    fixes++;
+                }
+            }
+            return fixes;
         }
 
         private static GameObject CreateTreePrefab(string name, Color color, float height)
@@ -411,7 +528,6 @@ namespace WildcardForest.Editor
             var existing = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             if (existing != null) return existing;
 
-            // Create trunk
             var root = new GameObject(name + "Tree");
             var trunk = GameObject.CreatePrimitive(PrimitiveType.Cube);
             trunk.name = "Trunk";
@@ -422,7 +538,6 @@ namespace WildcardForest.Editor
             trunkMat.color = new Color(0.45f, 0.3f, 0.15f);
             trunk.GetComponent<MeshRenderer>().sharedMaterial = trunkMat;
 
-            // Create foliage
             var foliage = GameObject.CreatePrimitive(PrimitiveType.Sphere);
             foliage.name = "Foliage";
             foliage.transform.SetParent(root.transform);
@@ -433,10 +548,7 @@ namespace WildcardForest.Editor
             foliageMat.color = color;
             foliage.GetComponent<MeshRenderer>().sharedMaterial = foliageMat;
 
-            // Add TreeView component
             root.AddComponent<Grid.TreeView>();
-
-            // Remove colliders from children (they are visual only)
             Object.DestroyImmediate(trunk.GetComponent<Collider>());
             Object.DestroyImmediate(foliage.GetComponent<Collider>());
 
@@ -499,6 +611,18 @@ namespace WildcardForest.Editor
             EditorUtility.SetDirty(instance);
             AssetDatabase.SaveAssets();
             return instance;
+        }
+
+        private static void AddToBuildSettings()
+        {
+            var buildScenes = new System.Collections.Generic.List<EditorBuildSettingsScene>(
+                EditorBuildSettings.scenes);
+            foreach (var bs in buildScenes)
+            {
+                if (bs.path == ScenePath) return;
+            }
+            buildScenes.Add(new EditorBuildSettingsScene(ScenePath, true));
+            EditorBuildSettings.scenes = buildScenes.ToArray();
         }
 
         private static void SetField(SerializedObject so, string fieldName, int value)
