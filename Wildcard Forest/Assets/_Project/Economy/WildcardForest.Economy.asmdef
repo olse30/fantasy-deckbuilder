@@ -1,0 +1,17 @@
+{
+    "name": "WildcardForest.Economy",
+    "rootNamespace": "WildcardForest.Economy",
+    "references": [
+        "WildcardForest.Core",
+        "WildcardForest.Events"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

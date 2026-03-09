@@ -6,6 +6,8 @@
         "WildcardForest.Events",
         "WildcardForest.Cards",
         "WildcardForest.Grid",
+        "WildcardForest.Hero",
+        "WildcardForest.Economy",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],
