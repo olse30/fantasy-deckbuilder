@@ -45,11 +45,12 @@ Plans:
   3. The avatar auto-attacks trees in range, felling them with visible feedback, and gold is awarded per tree based on type
   4. Loot items (treasure chests, power-ups) spawn in the grid and can be collected by the avatar as it passes
   5. Grid rows behind the avatar are recycled via object pooling with zero visible pop-in
-**Plans**: TBD
+**Plans:** 3 plans
 
 Plans:
-- [ ] 02-01: TBD
-- [ ] 02-02: TBD
+- [ ] 02-01-PLAN.md — Grid data layer: TreeData/LootData SOs, GridModel, WeightedRandom, event channels, and EditMode tests
+- [ ] 02-02-PLAN.md — Hero controller state machine, combat, gold economy, and EditMode tests
+- [ ] 02-03-PLAN.md — Grid view with ObjectPool, tree/loot visuals, gold counter UI, scene assembly, and human verification
 
 ### Phase 3: Deck System and Card Play
 **Goal**: The player draws cards on a timer, manages a limited hand under overflow pressure, and plays or discards cards targeting the grid -- the core moment-to-moment gameplay
@@ -75,5 +76,5 @@ Phases execute in numeric order: 1 -> 2 -> 3
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation and Data Architecture | 0/3 | Planning complete | - |
-| 2. Grid, Avatar, and the World | 0/? | Not started | - |
+| 2. Grid, Avatar, and the World | 0/3 | Planning complete | - |
 | 3. Deck System and Card Play | 0/? | Not started | - |
