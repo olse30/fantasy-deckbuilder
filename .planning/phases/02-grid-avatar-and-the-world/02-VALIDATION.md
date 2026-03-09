@@ -38,17 +38,13 @@ created: 2026-03-09
 
 | Task ID | Plan | Wave | Requirement | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|-----------|-------------------|-------------|--------|
-| 02-01-01 | 01 | 1 | LOOP-01 | unit | `-testFilter GridModelTests` | ❌ W0 | ⬜ pending |
-| 02-01-02 | 01 | 1 | LOOP-01 | unit | `-testFilter TreeDataTests` | ❌ W0 | ⬜ pending |
-| 02-01-03 | 01 | 1 | LOOP-01 | unit | `-testFilter WeightedRandomTests` | ❌ W0 | ⬜ pending |
-| 02-02-01 | 02 | 1 | LOOP-02 | unit | `-testFilter HeroTraversalTests` | ❌ W0 | ⬜ pending |
-| 02-02-02 | 02 | 1 | LOOP-02 | unit | `-testFilter HeroStateTests` | ❌ W0 | ⬜ pending |
-| 02-03-01 | 03 | 2 | LOOP-03 | unit | `-testFilter TreeCombatTests` | ❌ W0 | ⬜ pending |
-| 02-03-02 | 03 | 2 | LOOP-03 | integration | `-testFilter TreeFelledEventTests` | ❌ W0 | ⬜ pending |
-| 02-04-01 | 04 | 2 | LOOP-04 | unit | `-testFilter LootDataTests` | ❌ W0 | ⬜ pending |
-| 02-04-02 | 04 | 2 | LOOP-04 | unit | `-testFilter GridLootSpawnTests` | ❌ W0 | ⬜ pending |
-| 02-05-01 | 05 | 3 | ECON-01 | unit | `-testFilter GoldManagerTests` | ❌ W0 | ⬜ pending |
-| 02-05-02 | 05 | 3 | ECON-01 | integration | `-testFilter GoldEventTests` | ❌ W0 | ⬜ pending |
+| 02-01-T1 | 01 | 1 | LOOP-01, LOOP-04 | compile | compile check | N/A | ⬜ pending |
+| 02-01-T2 | 01 | 1 | LOOP-01, LOOP-04 | unit | `-testFilter GridModelTests,TreeDataTests,WeightedRandomTests,LootDataTests` | ❌ W0 | ⬜ pending |
+| 02-02-T1 | 02 | 2 | LOOP-02, LOOP-03 | compile | compile check | N/A | ⬜ pending |
+| 02-02-T2 | 02 | 2 | LOOP-02, LOOP-03, ECON-01 | unit | `-testFilter HeroTraversalTests,HeroStateTests,TreeCombatTests,GoldManagerTests` | ❌ W0 | ⬜ pending |
+| 02-03-T1 | 03 | 3 | LOOP-01, LOOP-02, LOOP-03, LOOP-04, ECON-01 | compile | compile check | N/A | ⬜ pending |
+| 02-03-T2 | 03 | 3 | LOOP-01, LOOP-02 | compile | compile check | N/A | ⬜ pending |
+| 02-03-T3 | 03 | 3 | ALL | manual | human-verify checkpoint | N/A | ⬜ pending |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
