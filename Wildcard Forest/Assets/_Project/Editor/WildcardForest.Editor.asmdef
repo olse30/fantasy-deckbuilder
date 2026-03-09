@@ -5,7 +5,11 @@
         "WildcardForest.Core",
         "WildcardForest.Events",
         "WildcardForest.Cards",
-        "WildcardForest.Grid"
+        "WildcardForest.Grid",
+        "WildcardForest.Hero",
+        "WildcardForest.Economy",
+        "WildcardForest.Runtime",
+        "WildcardForest.UI"
     ],
     "includePlatforms": [
         "Editor"
