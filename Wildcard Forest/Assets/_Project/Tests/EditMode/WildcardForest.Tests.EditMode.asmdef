@@ -5,6 +5,7 @@
         "WildcardForest.Core",
         "WildcardForest.Events",
         "WildcardForest.Cards",
+        "WildcardForest.Grid",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],
