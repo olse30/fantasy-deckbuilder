@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: aec0214cc4b04094290d58119b98316d
+timeCreated: 1579812946
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43161738295623832
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Env_Bush_01_Convex
+    1.asset
+  uploadId: 861642

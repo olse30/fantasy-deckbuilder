@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: 46f7ea9dd1f0e1743991d4b1d37aa0ae
+timeCreated: 1579815252
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43222408488977316
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Wep_Sword_01_Convex
+    2.asset
+  uploadId: 861642

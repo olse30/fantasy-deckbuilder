@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: f5e0cbdf315769444b681d95cd50abec
+timeCreated: 1484281208
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Prefabs/Props/SM_Prop_Washingline_03.prefab
+  uploadId: 861642

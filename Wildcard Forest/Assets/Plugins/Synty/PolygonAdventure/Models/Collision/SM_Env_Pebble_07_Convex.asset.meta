@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 5982171b1fc59a445acd5472a59f8b5a
+timeCreated: 1579813191
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43667220522346340
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Env_Pebble_07_Convex.asset
+  uploadId: 861642

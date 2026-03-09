@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 9130a9a8028816b47aed116a6a0a5ea9
+timeCreated: 1579814893
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43994244925035732
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Prop_Washingline_01_Convex.asset
+  uploadId: 861642

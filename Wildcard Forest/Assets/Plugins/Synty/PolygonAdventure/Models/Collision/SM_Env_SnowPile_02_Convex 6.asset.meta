@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: 5ca9102b31bf70f498ce31a2b1d27cb8
+timeCreated: 1579815519
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43646879070532022
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Env_SnowPile_02_Convex
+    6.asset
+  uploadId: 861642

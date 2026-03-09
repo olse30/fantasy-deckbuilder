@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 6db864aed0eaa764c9c8cb83249f667f
+timeCreated: 1579815214
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43595050704557686
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Wep_Staff_02_Convex.asset
+  uploadId: 861642

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 90914c334262f7140a0cf37f0b182e5c
+timeCreated: 1484281207
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Prefabs/Weapons/SM_Wep_Staff_01.prefab
+  uploadId: 861642

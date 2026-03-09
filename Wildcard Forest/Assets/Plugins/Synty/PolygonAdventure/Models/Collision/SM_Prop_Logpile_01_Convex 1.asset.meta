@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: 470081ba3ed8e6047983a9bb5b7b96a0
+timeCreated: 1579814934
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43350939152765738
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Prop_Logpile_01_Convex
+    1.asset
+  uploadId: 861642

@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: 446f4abb7b1b5904d9f311a05e1f7f7f
+timeCreated: 1579813577
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43777866408419042
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Env_Reeds_03_Convex
+    1.asset
+  uploadId: 861642

@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: 2180e735c2be9434e964556bbb25c563
+timeCreated: 1579812622
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43065777171145716
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Env_TreeBirch_03_Convex
+    1.asset
+  uploadId: 861642

@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: a64bb43691dc55449a3c280fee9ea472
+timeCreated: 1579819140
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43153156733225172
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Env_GroundMounds_06_Convex.asset
+  uploadId: 861642

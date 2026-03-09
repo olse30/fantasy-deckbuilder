@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 389fd75b6f3b3514e9cfa0a1a37ce613
+timeCreated: 1579814410
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43125994288537158
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Item_Potion_01_Convex.asset
+  uploadId: 861642

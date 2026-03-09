@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: c66c4b06ab85497468116805cddbc122
+timeCreated: 1579813706
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43584079888044550
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Env_Mushroom_01_Convex.asset
+  uploadId: 861642

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: f3fc066d1e9548f4d80eea3f373183de
+timeCreated: 1484281218
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Prefabs/Props/SM_Prop_Cart_02.prefab
+  uploadId: 861642

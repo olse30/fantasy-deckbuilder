@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: cd5ddf18224c64149ae974ec6ff723cf
+timeCreated: 1579755975
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43355803263082502
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Bld_Stall_01_Convex
+    2.asset
+  uploadId: 861642

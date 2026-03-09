@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: cd53d105b8b5ae246ab9b13463b9735c
+timeCreated: 1579813670
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43172856370896638
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Env_TreeStump_01_Convex.asset
+  uploadId: 861642

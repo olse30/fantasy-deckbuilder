@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: f32ecb45aa53d1849a30472139fa8191
+timeCreated: 1484281219
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Prefabs/Environments/SM_Env_Tree_15.prefab
+  uploadId: 861642

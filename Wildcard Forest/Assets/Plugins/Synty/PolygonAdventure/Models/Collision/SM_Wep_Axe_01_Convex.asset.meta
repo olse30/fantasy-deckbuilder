@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: c229571a9b093664cac19210d7215123
+timeCreated: 1579815220
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43076681790797362
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Wep_Axe_01_Convex.asset
+  uploadId: 861642

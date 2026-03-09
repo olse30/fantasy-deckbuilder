@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: adfab66261f199c4f848aa0427e46248
+timeCreated: 1484281218
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Prefabs/Props/SM_Prop_Loghalf_01.prefab
+  uploadId: 861642

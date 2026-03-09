@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 9de81cb010fadd74c85f793bbb3f6830
+timeCreated: 1484281215
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Prefabs/Buildings/SM_Bld_Fence_01.prefab
+  uploadId: 861642

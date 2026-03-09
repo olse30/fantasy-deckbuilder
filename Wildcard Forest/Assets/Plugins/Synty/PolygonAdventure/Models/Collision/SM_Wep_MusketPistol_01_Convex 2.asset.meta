@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: b2587291db196e24485c16682f1c49ec
+timeCreated: 1579815257
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43396669353799222
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Wep_MusketPistol_01_Convex
+    2.asset
+  uploadId: 861642

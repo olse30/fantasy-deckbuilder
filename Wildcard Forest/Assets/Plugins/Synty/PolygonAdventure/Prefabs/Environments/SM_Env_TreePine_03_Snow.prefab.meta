@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 335f9f042781e494ab3ad14d24c8b719
+timeCreated: 1484514006
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Prefabs/Environments/SM_Env_TreePine_03_Snow.prefab
+  uploadId: 861642

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 37b168582e3c39e4f8a706d91e01c206
+timeCreated: 1484281072
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Materials/PolyAdventure_01_Dark.mat
+  uploadId: 861642

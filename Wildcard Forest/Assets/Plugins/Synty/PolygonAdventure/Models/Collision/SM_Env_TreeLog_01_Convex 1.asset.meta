@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: e362ef2f88aa5f047b4e6b0962097482
+timeCreated: 1579813678
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43041450305253618
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Env_TreeLog_01_Convex
+    1.asset
+  uploadId: 861642

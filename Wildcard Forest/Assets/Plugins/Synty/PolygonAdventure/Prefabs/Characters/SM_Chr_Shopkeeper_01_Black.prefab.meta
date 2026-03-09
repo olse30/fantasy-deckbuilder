@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 4b94a93fa70935041b61d500fb573a22
+timeCreated: 1484188290
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Prefabs/Characters/SM_Chr_Shopkeeper_01_Black.prefab
+  uploadId: 861642

@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 0d3646347e2ac394194a03abf78feef6
+timeCreated: 1579814902
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43965760766557462
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Prop_Cheese_03_Convex.asset
+  uploadId: 861642

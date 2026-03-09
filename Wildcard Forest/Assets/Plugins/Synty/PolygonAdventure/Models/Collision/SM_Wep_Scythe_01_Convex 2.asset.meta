@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: 48a56cba3d06b1a4498030dc2d539134
+timeCreated: 1579815255
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43576625519621192
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Wep_Scythe_01_Convex
+    2.asset
+  uploadId: 861642

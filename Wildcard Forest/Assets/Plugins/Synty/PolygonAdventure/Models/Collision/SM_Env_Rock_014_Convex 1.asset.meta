@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: 875424568ce9aa44e8b1b9b0cfca416d
+timeCreated: 1579812935
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43542592937559370
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Env_Rock_014_Convex
+    1.asset
+  uploadId: 861642

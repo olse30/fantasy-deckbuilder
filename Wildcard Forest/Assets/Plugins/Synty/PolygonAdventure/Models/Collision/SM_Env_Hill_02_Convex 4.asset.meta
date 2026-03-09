@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: 9ec1901e351384e4fafaa09a1a6df9b8
+timeCreated: 1579815485
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43192400434209678
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Env_Hill_02_Convex
+    4.asset
+  uploadId: 861642

@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: 804aca81c1e37774599ea3b7d75e24d8
+timeCreated: 1579812624
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43233207156703768
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Env_Tree_016_Snow_Convex
+    1.asset
+  uploadId: 861642

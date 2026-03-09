@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 079627d9189263645b168a4046269199
+timeCreated: 1579812926
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43828511837054576
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Env_DirtMound_01_Snow_Convex.asset
+  uploadId: 861642

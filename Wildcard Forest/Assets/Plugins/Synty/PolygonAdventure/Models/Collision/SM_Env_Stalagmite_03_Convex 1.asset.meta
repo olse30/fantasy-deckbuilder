@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: a9f53d527334e994bb7bc104fb69b9b6
+timeCreated: 1579813280
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43649958300820772
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Env_Stalagmite_03_Convex
+    1.asset
+  uploadId: 861642

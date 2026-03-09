@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 7cfde008d63912f4a80b6962bc7408c4
+timeCreated: 1579814411
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43005903813760582
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Item_Lantern_02_Convex.asset
+  uploadId: 861642

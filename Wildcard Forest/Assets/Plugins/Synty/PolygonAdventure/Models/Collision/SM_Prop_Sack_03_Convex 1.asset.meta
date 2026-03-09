@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: 6f63168061a7f4047911b40ab14f48b7
+timeCreated: 1579814927
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43079591800211778
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Prop_Sack_03_Convex
+    1.asset
+  uploadId: 861642

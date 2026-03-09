@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 8bb082a372eecf547ba10d5d6b7c4023
+timeCreated: 1579814406
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43479865700702630
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Item_Wine_01_Convex.asset
+  uploadId: 861642

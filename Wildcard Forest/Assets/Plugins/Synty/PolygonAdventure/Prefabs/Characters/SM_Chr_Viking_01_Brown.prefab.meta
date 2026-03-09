@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 55baa12c54e933f44a6f55a515a15199
+timeCreated: 1484188085
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Prefabs/Characters/SM_Chr_Viking_01_Brown.prefab
+  uploadId: 861642

@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: c13544f6e3074c64e995b83d553f0d5b
+timeCreated: 1579815237
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43690595841986944
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Wep_Dagger_01_Convex
+    1.asset
+  uploadId: 861642

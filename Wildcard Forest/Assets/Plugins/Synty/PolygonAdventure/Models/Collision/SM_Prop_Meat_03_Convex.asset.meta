@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: eded1567f95e9c349bb1401f0abac0c0
+timeCreated: 1579814899
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43863857150754986
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Prop_Meat_03_Convex.asset
+  uploadId: 861642

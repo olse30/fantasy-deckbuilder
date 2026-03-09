@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: c0b58bd397a065240aecfecbf324ff35
+timeCreated: 1579814936
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43569758537415600
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Prop_Basket_04_Convex
+    1.asset
+  uploadId: 861642

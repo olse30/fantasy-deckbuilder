@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: c22831721462510418316e5fb3415690
+timeCreated: 1579815216
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43079083950146432
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Wep_Sheild_01_Convex.asset
+  uploadId: 861642

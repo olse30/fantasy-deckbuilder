@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: effb74e64eb39504388b2188fab6b606
+timeCreated: 1579818018
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43488023535430090
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Env_Stream_Corner_01_Convex.asset
+  uploadId: 861642

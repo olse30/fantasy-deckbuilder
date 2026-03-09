@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: 01f43a6dc5bb6534b811a02134bb5ce1
+timeCreated: 1579815498
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43618027130064066
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Env_HillSnow_04_Convex
+    5.asset
+  uploadId: 861642

@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: 857dce737d31d4d45944357e178e34dd
+timeCreated: 1579819646
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43134373072276612
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Env_Stream_Straight_02_Convex
+    11.asset
+  uploadId: 861642

@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: fa2133826ded7ec489fff33fa3de21eb
+timeCreated: 1579755651
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43511986157251948
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Bld_Village_02_Convex.asset
+  uploadId: 861642

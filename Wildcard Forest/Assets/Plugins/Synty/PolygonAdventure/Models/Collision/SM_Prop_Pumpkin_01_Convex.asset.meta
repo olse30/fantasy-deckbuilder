@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 1cbd2c2469255e441b2a5cca80522788
+timeCreated: 1579814898
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43262488054474782
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Prop_Pumpkin_01_Convex.asset
+  uploadId: 861642

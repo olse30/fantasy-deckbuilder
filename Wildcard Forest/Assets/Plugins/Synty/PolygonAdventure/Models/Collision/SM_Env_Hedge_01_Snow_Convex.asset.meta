@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 64bfcc0f70781974680b0f3c74838dd4
+timeCreated: 1579813817
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43980866649069772
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Env_Hedge_01_Snow_Convex.asset
+  uploadId: 861642

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 4a6798a16f218f44e9d82cdb16502a98
+timeCreated: 1484281212
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Prefabs/Props/SM_Prop_Barrel_02.prefab
+  uploadId: 861642

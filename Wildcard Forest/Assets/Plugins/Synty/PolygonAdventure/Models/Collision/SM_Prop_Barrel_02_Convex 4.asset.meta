@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: a420ee373d682974b8b6ac151f3fd475
+timeCreated: 1579814720
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43642926891543342
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Prop_Barrel_02_Convex
+    4.asset
+  uploadId: 861642

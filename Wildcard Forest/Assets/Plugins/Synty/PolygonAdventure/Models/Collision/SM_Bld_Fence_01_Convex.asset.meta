@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 6a6edfa8398476c48b49a0f7d0d6e731
+timeCreated: 1579812386
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43380438596232346
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Bld_Fence_01_Convex.asset
+  uploadId: 861642

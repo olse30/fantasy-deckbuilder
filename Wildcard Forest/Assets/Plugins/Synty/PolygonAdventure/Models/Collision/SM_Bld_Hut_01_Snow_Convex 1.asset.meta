@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: c0455346219b8944e8be5f4c6bcdb896
+timeCreated: 1579812117
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 43285485026646238
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Models/Collision/SM_Bld_Hut_01_Snow_Convex
+    1.asset
+  uploadId: 861642

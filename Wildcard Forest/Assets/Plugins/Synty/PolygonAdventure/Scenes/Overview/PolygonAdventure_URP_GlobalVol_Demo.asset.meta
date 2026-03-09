@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 1fa9835057a66a740a0169b7a67d0040
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 80585
+  packageName: POLYGON - Adventure Pack - Art by Synty
+  packageVersion: 1.8.0
+  assetPath: Assets/Synty/PolygonAdventure/Scenes/Overview/PolygonAdventure_URP_GlobalVol_Demo.asset
+  uploadId: 861642
