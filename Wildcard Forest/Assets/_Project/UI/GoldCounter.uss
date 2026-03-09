@@ -1,0 +1,23 @@
+.gold-counter {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    flex-direction: row;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.6);
+    border-radius: 8px;
+    padding: 8px 16px;
+}
+
+.gold-icon {
+    font-size: 24px;
+    color: white;
+    margin-right: 8px;
+    -unity-font-style: bold;
+}
+
+.gold-value {
+    font-size: 24px;
+    color: rgb(255, 215, 0);
+    -unity-font-style: bold;
+}

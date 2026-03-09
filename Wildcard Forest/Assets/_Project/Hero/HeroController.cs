@@ -33,6 +33,12 @@ namespace WildcardForest.Hero
         /// <summary>Fired when the hero transitions to a new state.</summary>
         public event Action<HeroState> OnStateChanged;
 
+        /// <summary>Fired when the hero advances to a new row, carrying the new row index.</summary>
+        public event Action<int> OnRowAdvanced;
+
+        /// <summary>The hero's current row index in the grid.</summary>
+        public int CurrentRow => _currentRow;
+
         private void Awake()
         {
             _combat = GetComponent<HeroCombat>();
@@ -146,6 +152,7 @@ namespace WildcardForest.Hero
                 _currentRow++;
                 _currentColIndex = 0;
                 _traversalOrder = GridModel.GetTraversalOrder(_currentRow, _gridConfig.ColumnCount);
+                OnRowAdvanced?.Invoke(_currentRow);
             }
 
             ComputeMoveTarget();

@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="GoldCounter.uss" />
+    <ui:VisualElement name="gold-counter-root" class="gold-counter">
+        <ui:Label name="gold-icon" text="G" class="gold-icon" />
+        <ui:Label name="gold-value" text="0" class="gold-value" />
+    </ui:VisualElement>
+</ui:UXML>

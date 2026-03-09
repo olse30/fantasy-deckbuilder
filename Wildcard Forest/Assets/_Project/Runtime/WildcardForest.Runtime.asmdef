@@ -1,0 +1,20 @@
+{
+    "name": "WildcardForest.Runtime",
+    "rootNamespace": "WildcardForest.Runtime",
+    "references": [
+        "WildcardForest.Core",
+        "WildcardForest.Events",
+        "WildcardForest.Grid",
+        "WildcardForest.Hero",
+        "WildcardForest.Economy"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
