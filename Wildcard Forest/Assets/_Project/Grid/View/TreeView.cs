@@ -53,6 +53,11 @@ namespace WildcardForest.Grid
         public int CurrentHp => _currentHp;
 
         /// <summary>
+        /// Index of the object pool this tree belongs to, for correct recycling.
+        /// </summary>
+        public int PoolIndex { get; set; }
+
+        /// <summary>
         /// Applies damage to the tree, updates the HP bar, shakes the tree,
         /// and triggers the fell sequence if HP reaches zero.
         /// </summary>

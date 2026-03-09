@@ -164,7 +164,7 @@ namespace WildcardForest.Hero
             int col = _traversalOrder[_currentColIndex];
             _moveTarget = new Vector3(
                 col * _gridConfig.CellSize,
-                0f,
+                transform.position.y,
                 _currentRow * _gridConfig.CellSize
             );
         }

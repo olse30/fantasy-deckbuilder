@@ -282,22 +282,35 @@ namespace WildcardForest.Editor
             }
 
             // --- 7. UIDocument (Gold Counter) ---
+            // Create PanelSettings asset (required for UIDocument to render)
+            EnsureDirectoryExists("Assets/_Project/UI");
+            var panelSettings = CreateOrLoadAsset<PanelSettings>(
+                "Assets/_Project/UI/PanelSettings.asset",
+                so =>
+                {
+                    var scaleModeProp = so.FindProperty("m_ScaleMode");
+                    if (scaleModeProp != null)
+                        scaleModeProp.intValue = 1; // ScaleWithScreenSize
+                    var refResProp = so.FindProperty("m_ReferenceResolution");
+                    if (refResProp != null)
+                        refResProp.vector2IntValue = new Vector2Int(1920, 1080);
+                });
+
             var uiGo = new GameObject("GoldCounterUI");
             var uiDoc = uiGo.AddComponent<UIDocument>();
             var goldCounterUI = uiGo.AddComponent<GoldCounterUI>();
 
-            // Load UXML asset
+            // Load UXML asset and wire PanelSettings
             var uxmlAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(
                 "Assets/_Project/UI/GoldCounter.uxml");
-            if (uxmlAsset != null)
             {
                 var so = new SerializedObject(uiDoc);
-                so.FindProperty("m_VisualTreeAsset").objectReferenceValue = uxmlAsset;
+                so.FindProperty("m_PanelSettings").objectReferenceValue = panelSettings;
+                if (uxmlAsset != null)
+                    so.FindProperty("m_VisualTreeAsset").objectReferenceValue = uxmlAsset;
+                else
+                    Debug.LogWarning("[GameSceneCreator] GoldCounter.uxml not found.");
                 so.ApplyModifiedPropertiesWithoutUndo();
-            }
-            else
-            {
-                Debug.LogWarning("[GameSceneCreator] GoldCounter.uxml not found.");
             }
 
             {

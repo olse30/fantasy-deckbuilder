@@ -9,6 +9,7 @@ namespace WildcardForest.Runtime
     /// Bridges GridManager (Grid assembly) and HeroController (Hero assembly)
     /// to avoid circular assembly references.
     /// </summary>
+    [DefaultExecutionOrder(50)]
     public class GameBootstrap : MonoBehaviour
     {
         [Tooltip("The grid manager that spawns and recycles rows")]
@@ -22,9 +23,15 @@ namespace WildcardForest.Runtime
 
         private void Start()
         {
-            if (_gridManager == null || _heroController == null)
+            if (_gridManager == null)
             {
-                Debug.LogError("[GameBootstrap] GridManager or HeroController not assigned.");
+                Debug.LogError("[GameBootstrap] GridManager not assigned.");
+                return;
+            }
+
+            if (_heroController == null)
+            {
+                Debug.LogError("[GameBootstrap] HeroController not assigned.");
                 return;
             }
 
@@ -36,6 +43,7 @@ namespace WildcardForest.Runtime
 
             // Start the hero marching
             _heroController.StartMarching();
+            Debug.Log("[GameBootstrap] Hero wired and marching started.");
         }
 
         private void OnDestroy()

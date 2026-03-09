@@ -12,6 +12,7 @@ namespace WildcardForest.Grid
     /// ObjectPool for efficient recycling. Exposes public methods for hero wiring
     /// without directly referencing the Hero assembly (avoids circular dependency).
     /// </summary>
+    [DefaultExecutionOrder(-50)]
     public class GridManager : MonoBehaviour
     {
         [Header("Configuration")]
@@ -46,6 +47,7 @@ namespace WildcardForest.Grid
         private readonly Dictionary<int, List<GameObject>> _activeRowObjects = new();
         private int _heroCurrentRow;
         private int _totalRowsGenerated;
+        private int _oldestActiveRow;
 
         /// <summary>
         /// Callback to get cell data at a given (row, col). Suitable for passing
@@ -125,6 +127,7 @@ namespace WildcardForest.Grid
             {
                 RecycleRow(row);
                 _gridModel.RecycleOldestRow();
+                _oldestActiveRow = row + 1;
             }
         }
 
@@ -137,22 +140,10 @@ namespace WildcardForest.Grid
         /// <returns>The CellData at the given position.</returns>
         public CellData GetCellData(int row, int col)
         {
-            // GridModel uses relative indices since rows are recycled
-            int oldestActiveRow = int.MaxValue;
-            foreach (var kvp in _activeRowObjects)
-            {
-                if (kvp.Key < oldestActiveRow)
-                    oldestActiveRow = kvp.Key;
-            }
-
-            if (oldestActiveRow == int.MaxValue)
-                oldestActiveRow = 0;
-
-            int relativeRow = row - oldestActiveRow;
+            int relativeRow = row - _oldestActiveRow;
             if (relativeRow >= 0 && relativeRow < _gridModel.RowCount)
                 return _gridModel.GetCell(relativeRow, col);
 
-            // Fallback: return a default cell
             return default;
         }
 
@@ -280,7 +271,11 @@ namespace WildcardForest.Grid
                         GameObject treeGo = _treePools[treeIndex].Get();
                         treeGo.transform.position = basePos + new Vector3(0f, 0.5f, 0f);
                         var tv = treeGo.GetComponent<TreeView>();
-                        if (tv != null) tv.Initialize(cell.TreeData);
+                        if (tv != null)
+                        {
+                            tv.PoolIndex = treeIndex;
+                            tv.Initialize(cell.TreeData);
+                        }
                         rowObjects.Add(treeGo);
                     }
                 }
@@ -298,6 +293,12 @@ namespace WildcardForest.Grid
             }
 
             _activeRowObjects[rowIndex] = rowObjects;
+        }
+
+        private int GetTreePoolIndex(GameObject go)
+        {
+            var tv = go.GetComponent<TreeView>();
+            return tv != null ? tv.PoolIndex : 0;
         }
 
         private int GetTreeTypeIndex(TreeData treeData)
@@ -323,8 +324,8 @@ namespace WildcardForest.Grid
                 var tv = go.GetComponent<TreeView>();
                 if (tv != null)
                 {
-                    int poolIndex = 0;
-                    if (_treePools.Length > 0)
+                    int poolIndex = GetTreePoolIndex(go);
+                    if (poolIndex >= 0 && poolIndex < _treePools.Length)
                         _treePools[poolIndex].Release(go);
                     continue;
                 }
