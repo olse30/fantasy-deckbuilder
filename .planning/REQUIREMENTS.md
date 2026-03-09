@@ -9,10 +9,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Core Loop
 
-- [ ] **LOOP-01**: Procedural forest grid generated row-by-row with 3-4 tree types varying in HP and gold value
+- [x] **LOOP-01**: Procedural forest grid generated row-by-row with 3-4 tree types varying in HP and gold value
 - [ ] **LOOP-02**: Avatar auto-marches through the forest row by row without player movement input
 - [ ] **LOOP-03**: Avatar auto-attacks trees in range, felling them for gold
-- [ ] **LOOP-04**: Loot items appear in the forest grid (treasure chests, power-ups)
+- [x] **LOOP-04**: Loot items appear in the forest grid (treasure chests, power-ups)
 
 ### Card System
 
@@ -99,10 +99,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| LOOP-01 | Phase 2 | Pending |
+| LOOP-01 | Phase 2 | Complete |
 | LOOP-02 | Phase 2 | Pending |
 | LOOP-03 | Phase 2 | Pending |
-| LOOP-04 | Phase 2 | Pending |
+| LOOP-04 | Phase 2 | Complete |
 | CARD-01 | Phase 1 | Complete |
 | CARD-02 | Phase 3 | Pending |
 | CARD-03 | Phase 3 | Pending |
