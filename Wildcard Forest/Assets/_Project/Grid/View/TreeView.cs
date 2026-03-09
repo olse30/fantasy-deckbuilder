@@ -20,11 +20,11 @@ namespace WildcardForest.Grid
         private Coroutine _shakeCoroutine;
         private Vector3 _originalLocalPosition;
         private Quaternion _originalLocalRotation;
-        private MeshRenderer _renderer;
+        private Renderer _renderer;
 
         private void Awake()
         {
-            _renderer = GetComponentInChildren<MeshRenderer>();
+            _renderer = GetComponentInChildren<Renderer>();
             _originalLocalPosition = transform.localPosition;
             _originalLocalRotation = transform.localRotation;
         }

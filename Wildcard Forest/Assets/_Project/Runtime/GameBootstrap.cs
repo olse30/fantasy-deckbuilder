@@ -17,6 +17,9 @@ namespace WildcardForest.Runtime
         [Tooltip("The hero controller that marches through the grid")]
         [SerializeField] private HeroController _heroController;
 
+        [Tooltip("Hero prefab to instantiate if no HeroController exists in scene")]
+        [SerializeField] private GameObject _heroPrefab;
+
         private void Start()
         {
             if (_gridManager == null || _heroController == null)

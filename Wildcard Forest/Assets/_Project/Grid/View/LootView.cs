@@ -9,11 +9,11 @@ namespace WildcardForest.Grid
     public class LootView : MonoBehaviour
     {
         private LootData _data;
-        private MeshRenderer _renderer;
+        private Renderer _renderer;
 
         private void Awake()
         {
-            _renderer = GetComponentInChildren<MeshRenderer>();
+            _renderer = GetComponentInChildren<Renderer>();
         }
 
         /// <summary>

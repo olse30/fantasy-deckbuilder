@@ -11,11 +11,11 @@ namespace WildcardForest.Grid
         [Tooltip("Available ground material variants (grass, dirt, etc.)")]
         [SerializeField] private Material[] _groundMaterials;
 
-        private MeshRenderer _renderer;
+        private Renderer _renderer;
 
         private void Awake()
         {
-            _renderer = GetComponent<MeshRenderer>();
+            _renderer = GetComponentInChildren<Renderer>();
         }
 
         /// <summary>

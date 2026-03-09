@@ -236,19 +236,12 @@ namespace WildcardForest.Editor
             }
 
             // --- 5. Hero ---
-            var heroGo = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            heroGo.name = "Hero";
+            var heroPrefab = CreateHeroPrefab();
+            var heroGo = (GameObject)PrefabUtility.InstantiatePrefab(heroPrefab);
             heroGo.transform.position = new Vector3(0f, 0.5f, 0f);
-            var heroRenderer = heroGo.GetComponent<MeshRenderer>();
-            if (heroRenderer != null)
-            {
-                var heroMat = new Material(Shader.Find("Universal Render Pipeline/Lit"));
-                heroMat.color = new Color(0.2f, 0.3f, 0.9f);
-                heroRenderer.sharedMaterial = heroMat;
-            }
 
-            var heroController = heroGo.AddComponent<HeroController>();
-            var heroCombat = heroGo.AddComponent<HeroCombat>();
+            var heroController = heroGo.GetComponent<HeroController>();
+            var heroCombat = heroGo.GetComponent<HeroCombat>();
             {
                 var so = new SerializedObject(heroController);
                 so.FindProperty("_config").objectReferenceValue = heroConfig;
@@ -321,6 +314,7 @@ namespace WildcardForest.Editor
                 var so = new SerializedObject(bootstrap);
                 so.FindProperty("_gridManager").objectReferenceValue = gridManager;
                 so.FindProperty("_heroController").objectReferenceValue = heroController;
+                so.FindProperty("_heroPrefab").objectReferenceValue = heroPrefab;
                 so.ApplyModifiedPropertiesWithoutUndo();
             }
 
@@ -377,6 +371,25 @@ namespace WildcardForest.Editor
             Debug.Log("[GameSceneCreator] Created: GridConfig, 3 TreeData, 1 LootData, HeroConfig, 2 Event channels");
             Debug.Log("[GameSceneCreator] Created: 3 tree prefabs, 1 chest prefab, 1 ground prefab");
             Debug.Log("[GameSceneCreator] Scene contains: GridManager, Hero, GoldManager, CinemachineCamera, GoldCounterUI, GameBootstrap");
+        }
+
+        private static GameObject CreateHeroPrefab()
+        {
+            string path = $"{PrefabPath}/Hero.prefab";
+            var existing = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            if (existing != null) return existing;
+
+            var root = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            root.name = "Hero";
+            var mat = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+            mat.color = new Color(0.2f, 0.3f, 0.9f);
+            root.GetComponent<MeshRenderer>().sharedMaterial = mat;
+            root.AddComponent<HeroController>();
+            root.AddComponent<HeroCombat>();
+
+            var prefab = PrefabUtility.SaveAsPrefabAsset(root, path);
+            Object.DestroyImmediate(root);
+            return prefab;
         }
 
         private static GameObject CreateTreePrefab(string name, Color color, float height)

@@ -55,8 +55,24 @@ namespace WildcardForest.Grid
 
         private void Awake()
         {
+            // Filter out null entries from serialized arrays (can happen if SOs aren't assigned)
+            _treeTypes = FilterNulls(_treeTypes);
+            _lootTypes = FilterNulls(_lootTypes);
+            _treePrefabs = FilterNulls(_treePrefabs);
+
             _gridModel = new GridModel(_gridConfig.ColumnCount);
             InitializePools();
+        }
+
+        private static T[] FilterNulls<T>(T[] array) where T : UnityEngine.Object
+        {
+            if (array == null) return System.Array.Empty<T>();
+            var list = new List<T>();
+            foreach (var item in array)
+            {
+                if (item != null) list.Add(item);
+            }
+            return list.ToArray();
         }
 
         private void Start()
