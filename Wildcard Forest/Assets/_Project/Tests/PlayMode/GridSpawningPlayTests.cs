@@ -96,16 +96,14 @@ namespace WildcardForest.Tests.PlayMode
             _heroGo.transform.position = new Vector3(0f, 1f, 0f);
             _hero = _heroGo.AddComponent<HeroController>();
             _combat = _heroGo.AddComponent<HeroCombat>();
-            SetPrivateField(_hero, "_config", _heroConfig);
-            SetPrivateField(_hero, "_gridConfig", _gridConfig);
-            SetPrivateField(_combat, "_config", _heroConfig);
-            SetPrivateField(_combat, "_treeFelledEvent", _treeFelledEvent);
-
-            // Create Bootstrap
+            // Create Bootstrap (injects hero config at runtime via Start)
             _bootstrapGo = new GameObject("TestBootstrap");
             _bootstrap = _bootstrapGo.AddComponent<Runtime.GameBootstrap>();
             SetPrivateField(_bootstrap, "_gridManager", _gridManager);
             SetPrivateField(_bootstrap, "_heroController", _hero);
+            SetPrivateField(_bootstrap, "_heroConfig", _heroConfig);
+            SetPrivateField(_bootstrap, "_gridConfig", _gridConfig);
+            SetPrivateField(_bootstrap, "_treeFelledEvent", _treeFelledEvent);
         }
 
         [TearDown]

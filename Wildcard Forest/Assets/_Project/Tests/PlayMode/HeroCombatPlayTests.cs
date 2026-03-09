@@ -49,10 +49,9 @@ namespace WildcardForest.Tests.PlayMode
             _hero = _heroGo.AddComponent<HeroController>();
             _combat = _heroGo.AddComponent<HeroCombat>();
 
-            SetPrivateField(_hero, "_config", _heroConfig);
-            SetPrivateField(_hero, "_gridConfig", _gridConfig);
-            SetPrivateField(_combat, "_config", _heroConfig);
-            SetPrivateField(_combat, "_treeFelledEvent", _treeFelledEvent);
+            _hero.Initialize(_heroConfig, _gridConfig);
+            _combat.SetConfig(_heroConfig);
+            _combat.SetTreeFelledEvent(_treeFelledEvent);
         }
 
         [TearDown]

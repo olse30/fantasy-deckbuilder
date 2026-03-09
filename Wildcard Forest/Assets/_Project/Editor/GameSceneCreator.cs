@@ -177,6 +177,9 @@ namespace WildcardForest.Editor
                 if (gridManager != null) fixes += FixRef(so, "_gridManager", gridManager);
                 if (heroController != null) fixes += FixRef(so, "_heroController", heroController);
                 fixes += FixRef(so, "_heroPrefab", assets.heroPrefab);
+                fixes += FixRef(so, "_heroConfig", assets.heroConfig);
+                fixes += FixRef(so, "_gridConfig", assets.gridConfig);
+                fixes += FixRef(so, "_treeFelledEvent", assets.onTreeFelled);
                 so.ApplyModifiedPropertiesWithoutUndo();
                 EditorUtility.SetDirty(bootstrap);
             }
@@ -470,6 +473,9 @@ namespace WildcardForest.Editor
                 so.FindProperty("_gridManager").objectReferenceValue = gridManager;
                 so.FindProperty("_heroController").objectReferenceValue = heroController;
                 so.FindProperty("_heroPrefab").objectReferenceValue = a.heroPrefab;
+                so.FindProperty("_heroConfig").objectReferenceValue = a.heroConfig;
+                so.FindProperty("_gridConfig").objectReferenceValue = a.gridConfig;
+                so.FindProperty("_treeFelledEvent").objectReferenceValue = a.onTreeFelled;
                 so.ApplyModifiedPropertiesWithoutUndo();
             }
 

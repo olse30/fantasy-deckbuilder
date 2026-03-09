@@ -1,4 +1,5 @@
 using UnityEngine;
+using WildcardForest.Events;
 using WildcardForest.Grid;
 using WildcardForest.Hero;
 
@@ -21,6 +22,16 @@ namespace WildcardForest.Runtime
         [Tooltip("Hero prefab to instantiate if no HeroController exists in scene")]
         [SerializeField] private GameObject _heroPrefab;
 
+        [Header("Shared Assets (injected into hero at runtime)")]
+        [Tooltip("Hero configuration asset")]
+        [SerializeField] private HeroConfig _heroConfig;
+
+        [Tooltip("Grid configuration asset")]
+        [SerializeField] private GridConfig _gridConfig;
+
+        [Tooltip("Event channel raised when a tree is felled")]
+        [SerializeField] private TreeFelledEvent _treeFelledEvent;
+
         private void Start()
         {
             if (_gridManager == null)
@@ -33,6 +44,16 @@ namespace WildcardForest.Runtime
             {
                 Debug.LogError("[GameBootstrap] HeroController not assigned.");
                 return;
+            }
+
+            // Inject SO refs into hero components (avoids reliance on prefab instance overrides)
+            _heroController.Initialize(_heroConfig, _gridConfig);
+
+            var combat = _heroController.GetComponent<HeroCombat>();
+            if (combat != null)
+            {
+                combat.SetConfig(_heroConfig);
+                combat.SetTreeFelledEvent(_treeFelledEvent);
             }
 
             // Wire hero's grid data callback

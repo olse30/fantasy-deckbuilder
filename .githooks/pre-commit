@@ -55,7 +55,7 @@ if [ -s "$MISSING_FILE" ]; then
   exit 1
 fi
 
-UNITY_PROJECT_PATH="Axe & Aether"
+UNITY_PROJECT_PATH="Wildcard Forest"
 UNITY_LOG_FILE=$(mktemp)
 UNITY_RESULTS_FILE=$(mktemp)
 UNITY_PLAYMODE_LOG_FILE=$(mktemp)

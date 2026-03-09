@@ -45,6 +45,16 @@ namespace WildcardForest.Hero
         }
 
         /// <summary>
+        /// Injects config references at runtime, making the hero independent of
+        /// fragile prefab-instance serialized overrides.
+        /// </summary>
+        public void Initialize(HeroConfig heroConfig, GridConfig gridConfig)
+        {
+            _config = heroConfig;
+            _gridConfig = gridConfig;
+        }
+
+        /// <summary>
         /// Provides a cell data lookup function, decoupling the hero from GridManager.
         /// </summary>
         /// <param name="getCellData">Function taking (row, col) and returning CellData.</param>
