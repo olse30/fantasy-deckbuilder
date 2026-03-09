@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-01 grid data layer
-last_updated: "2026-03-09T12:09:46Z"
-last_activity: 2026-03-09 -- Completed 02-01 grid data layer
+stopped_at: Completed 02-02 hero and economy
+last_updated: "2026-03-09T12:23:14.142Z"
+last_activity: 2026-03-09 -- Completed 02-02 hero and economy
 progress:
   total_phases: 3
   completed_phases: 1
   total_plans: 6
-  completed_plans: 4
-  percent: 50
+  completed_plans: 5
+  percent: 83
 ---
 
 # Project State
@@ -26,18 +26,18 @@ See: .planning/PROJECT.md (updated 2026-03-08)
 ## Current Position
 
 Phase: 2 of 3 (Grid, Avatar, and the World)
-Plan: 1 of 3 in current phase (02-01 complete)
+Plan: 2 of 3 in current phase (02-02 complete)
 Status: executing
-Last activity: 2026-03-09 -- Completed 02-01 grid data layer
+Last activity: 2026-03-09 -- Completed 02-02 hero and economy
 
-Progress: [█████░░░░░] 50%
+Progress: [████████░░] 83%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
-- Average duration: 3.5min
-- Total execution time: 0.23 hours
+- Total plans completed: 5
+- Average duration: 5min
+- Total execution time: 0.42 hours
 
 **By Phase:**
 
@@ -47,9 +47,10 @@ Progress: [█████░░░░░] 50%
 | Phase 01 P02 | 2min | 2 tasks | 5 files |
 | Phase 01 P03 | 4min | 2 tasks | 10 files |
 | Phase 02 P01 | 5min | 2 tasks | 29 files |
+| Phase 02 P02 | 10min | 2 tasks | 23 files |
 
 **Recent Trend:**
-- Last 5 plans: 2min, 3min, 4min, 5min
+- Last 5 plans: 2min, 3min, 4min, 5min, 10min
 - Trend: stable
 
 ## Accumulated Context
@@ -69,6 +70,9 @@ Recent decisions affecting current work:
 - [Phase 02]: CellData as readonly struct for value-type semantics and allocation-free grid traversal
 - [Phase 02]: GridModel is pure C# with no MonoBehaviour dependency for full unit testability
 - [Phase 02]: WeightedRandom uses cumulative weight algorithm with UnityEngine.Random
+- [Phase 02]: HeroCombat/GoldManager use public Set* methods for test dependency injection
+- [Phase 02]: HeroController uses callback delegate for grid data lookup (loose coupling)
+- [Phase 02]: State machine pattern: enum-based switch in Update() with SetState helper
 
 ### Pending Todos
 
@@ -80,6 +84,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-09T12:09:46Z
-Stopped at: Completed 02-01 grid data layer
-Resume file: .planning/phases/02-grid-avatar-and-the-world/02-01-SUMMARY.md
+Last session: 2026-03-09T12:23:14Z
+Stopped at: Completed 02-02 hero and economy
+Resume file: .planning/phases/02-grid-avatar-and-the-world/02-02-SUMMARY.md
